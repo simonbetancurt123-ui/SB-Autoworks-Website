@@ -479,3 +479,16 @@
 .job-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .job-photo figcaption { font-size: .8rem; color: var(--muted); padding: .6rem .8rem; letter-spacing: .04em; text-transform: uppercase; }
 .job-review { margin-bottom: 2rem; }
+
+.btn-lg { font-size: 1.1rem; padding: 1.1rem 3rem; }
+
+/* Mobile: slightly smaller buttons so things feel less crammed */
+@media (max-width: 768px) {
+  .btn-primary, .btn-secondary { font-size: .85rem; padding: .75rem 1.4rem; letter-spacing: .08em; }
+  .btn-lg { font-size: .95rem; padding: .9rem 2rem; }
+  .hero-actions, .hol-actions { gap: .7rem; }
+  .maint-banner-btn { font-size: .68rem; padding: .35rem .8rem; }
+  .m-actionbar { padding: .45rem .6rem calc(.45rem + env(safe-area-inset-bottom)); gap: .45rem; }
+  .m-ab-btn { min-height: 44px; font-size: .85rem; }
+  body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+}

@@ -570,8 +570,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 <!-- MAINTENANCE BANNER -->
-<div class="maint-banner hol-only" id="maintBanner" style="background:linear-gradient(90deg,#2a0a10,#4a0f1a,#2a0a10);border-bottom-color:rgba(214,51,74,.45);">
-  <p><span>🎁 Holiday gift certificates — free $25 bonus</span> ends Dec 24</p>
+<div class="maint-banner hol-only xmas-banner" id="maintBanner">
+  <p class="xmas-msg"><span class="xmas-title"><i aria-hidden="true">✦</i> Merry Christmas <i aria-hidden="true">✦</i></span><span class="xmas-sub">Gift certificates · free $25 bonus thru Dec 24</span></p>
   <a href="/gift" class="maint-banner-btn">Shop Gifts →</a>
   <button class="maint-banner-close" onclick="document.getElementById('maintBanner').style.display='none'" aria-label="Close">✕</button>
 </div>
@@ -703,7 +703,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         document.getElementById('holLead').textContent = 'Book your detail and give us the number on your certificate. We come to your home or work anywhere in Vineland, Cumberland County and nearby towns.';
         var c = document.getElementById('holCta'); c.textContent = 'Book My Detail →'; c.href = '#book';
         document.getElementById('holCta2').href = '/gift#policy'; document.getElementById('holCta2').textContent = 'Gift Certificate Policy';
-        var bn = document.getElementById('maintBanner'); bn.querySelector('p').innerHTML = '<span>🎁 Got a gift certificate?</span> Book your detail';
+        var bn = document.getElementById('maintBanner'); bn.querySelector('.xmas-sub').textContent = 'Got a gift certificate? Book your detail';
         var bb = bn.querySelector('.maint-banner-btn'); bb.textContent = 'Book Now →'; bb.href = '#book';
         return false;
       }
@@ -1624,7 +1624,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="section-inner">
     <h2>Ready for a <span>Cleaner Car?</span></h2>
     <p>Book in minutes. We respond fast. Your vehicle will thank you.</p>
-    <a href="#book" class="btn-primary" style="font-size:1.1rem; padding:1.1rem 3rem;">Book Your Detail →</a>
+    <a href="#book" class="btn-primary btn-lg">Book Your Detail →</a>
   </div>
 </div>
 
