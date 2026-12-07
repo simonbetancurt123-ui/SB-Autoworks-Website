@@ -68,3 +68,18 @@ html.holiday section.hol-band { display: block !important; }
   .hol-holly { width: 84px; height: 63px; }
   .hero-gift-chip { font-size: .72rem; letter-spacing: .1em; }
 }
+
+/* Merry Christmas top banner (uses the existing holiday bar, so no extra strip) */
+.xmas-banner { background: #5a0f1c; border-bottom: 0; padding-bottom: calc(.6rem + 4px); }
+.xmas-banner::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+  background: repeating-linear-gradient(135deg, #d6334a 0 10px, #f5f5f5 10px 20px); opacity: .9; }
+.xmas-banner .xmas-msg { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: .25rem .9rem; line-height: 1.3; }
+.xmas-banner .xmas-title { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: .2em; color: var(--gold); white-space: nowrap; }
+.xmas-banner .xmas-title i { font-style: normal; font-size: .7em; color: #f5f5f5; vertical-align: .15em; }
+.xmas-banner .xmas-sub { font-size: .75rem; color: rgba(245,245,245,.85); }
+
+@media (max-width: 768px) {
+  .xmas-banner { gap: .75rem; padding: .6rem 1rem calc(.6rem + 4px); }
+  .xmas-banner .xmas-title { font-size: .95rem; letter-spacing: .14em; }
+  .xmas-banner .xmas-sub { display: none; }
+}
