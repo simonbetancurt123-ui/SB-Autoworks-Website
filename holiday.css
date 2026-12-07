@@ -1,0 +1,70 @@
+/* Holiday theme for the home page.
+   Everything here only shows while <html> has the "holiday" class, which a small
+   script in index.html adds until Jan 1, 2027. After that the page looks normal again. */
+
+.hol-only { display: none !important; }
+html.holiday .hol-only { display: revert !important; }
+html.holiday .reg-only { display: none !important; }
+html.holiday .maint-banner.hol-only { display: flex !important; }
+
+/* Snow over the hero photos */
+.hol-snow { position: absolute; inset: -40px 0 0 0; z-index: -1; pointer-events: none; opacity: .5;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 90px 120px, #fff 50%, transparent 51%),
+    radial-gradient(2.5px 2.5px at 160px 60px, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 230px 170px, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 300px 90px, #fff 50%, transparent 51%);
+  background-size: 320px 220px; animation: hol-snowfall 14s linear infinite; }
+.hol-snow.s2 { opacity: .3; background-size: 210px 160px; animation-duration: 22s; }
+@keyframes hol-snowfall { from { background-position: 0 0; } to { background-position: 60px 220px; } }
+@media (prefers-reduced-motion: reduce) { .hol-snow { animation: none; } }
+html.holiday .hol-snow { display: block !important; }
+
+/* Gift chip above the hero headline */
+.hero-gift-chip { align-items: center; gap: .5rem; margin-bottom: 1rem; padding: .45rem .95rem; border-radius: 999px;
+  background: #d6334a; color: #fff; text-decoration: none; font-family: var(--font-display); font-weight: 700;
+  font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 6px 20px rgba(214,51,74,.35); transition: transform .2s; }
+.hero-gift-chip:hover { transform: translateY(-2px); }
+html.holiday .hero-gift-chip { display: inline-flex !important; }
+html.holiday .hero2-title .line-gold { text-shadow: 0 0 28px rgba(255,189,89,.25); }
+
+/* Candy-cane stripe on the trust strip */
+html.holiday .trust-strip { position: relative; }
+html.holiday .trust-strip::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px;
+  background: repeating-linear-gradient(135deg, #d6334a 0 12px, #f5f5f5 12px 24px); }
+
+/* Holiday gift band */
+.hol-band { position: relative; overflow: hidden; isolation: isolate; padding: 5rem 2rem;
+  background: radial-gradient(ellipse at 80% 0%, #1b4a32 0%, #0f2a1d 45%, #0a120d 100%);
+  border-top: 1px solid rgba(255,189,89,.25); border-bottom: 1px solid rgba(255,189,89,.25); }
+html.holiday section.hol-band { display: block !important; }
+.hol-band .hol-snow { display: block; }
+.hol-band-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 3rem; align-items: center; }
+.hol-band h2 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: .98; margin-bottom: 1rem; }
+.hol-band h2 span { color: var(--gold); }
+.hol-band p.hol-lead { color: rgba(245,245,245,.85); max-width: 560px; font-size: 1.05rem; }
+.hol-prices { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.6rem 0 2rem; padding: 0; list-style: none; }
+.hol-prices li { border: 1px solid rgba(255,189,89,.4); border-radius: 999px; padding: .45rem 1rem; font-family: var(--font-display);
+  font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: .9rem; }
+.hol-prices b { color: var(--gold); font-weight: 800; }
+.hol-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+.hol-card { background: rgba(10,10,10,.55); border: 1px solid rgba(255,189,89,.35); border-radius: 14px; padding: 1.5rem;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.hol-card-label { font-family: var(--font-display); font-weight: 700; font-size: .8rem; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); margin-bottom: .9rem; }
+.hol-cd { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.hol-cd div { background: #111; border: 1px solid var(--border); border-radius: 10px; text-align: center; padding: .75rem .2rem .55rem; }
+.hol-cd b { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.hol-cd small { display: block; margin-top: .35rem; font-family: var(--font-display); font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.hol-card p { margin-top: 1rem; font-size: .92rem; color: rgba(245,245,245,.82); }
+.hol-card p strong { color: var(--gold); font-weight: 500; }
+.hol-holly { position: absolute; width: 120px; height: 90px; z-index: 0; pointer-events: none; }
+.hol-holly.tl { left: -14px; top: -10px; transform: rotate(-18deg); }
+.hol-holly.br { right: -14px; bottom: -10px; transform: rotate(162deg); }
+
+@media (max-width: 860px) {
+  .hol-band { padding: 3.5rem 1.25rem; }
+  .hol-band-inner { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .hol-holly { width: 84px; height: 63px; }
+  .hero-gift-chip { font-size: .72rem; letter-spacing: .1em; }
+}
