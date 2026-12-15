@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Gift for You | SB Autoworks</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="You got a gift 🎁">
+<meta property="og:description" content="Tap to unwrap your SB Autoworks gift.">
+<meta property="og:image" content="https://sbautoworks.com/Images/gift-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, a little magical, Christmas morning.
+   IDEA: a present under the tree you open on your phone.
+   PICTURE: one big wrapped gift box in red with a gold ribbon, then the certificate it held.
+   COLOUR and TYPE: evergreen night, berry red box, SB gold; Great Vibes script, Barlow Condensed, Barlow.
+   LAYOUT: one centered stage. */
+:root{color-scheme:dark;--pine:#0f2a1d;--deep:#07130d;--gold:#ffbd59;--gold2:#e2a640;--red:#c8233a;--red2:#9e1528;--ink:#f6f3ec;--mute:#b9c2bb}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1d5236 0%,var(--pine) 40%,var(--deep) 100%) fixed;color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;min-height:100%}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.snow{position:fixed;inset:-40px 0 0 0;pointer-events:none;opacity:.5;z-index:0;
+  background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90px 120px,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 160px 60px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 230px 170px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 300px 90px,#fff 50%,transparent 51%);
+  background-size:320px 220px;animation:fall 14s linear infinite}
+.snow.s2{opacity:.28;background-size:210px 160px;animation-duration:22s}
+@keyframes fall{to{background-position:60px 220px}}
+.stage{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:28px 16px 40px;text-align:center}
+.intro{display:grid;justify-items:center;gap:6px;transition:opacity .5s,transform .5s}
+.intro img{width:120px;height:auto;opacity:.95}
+.intro h1{margin:4px 0 0;font:400 clamp(44px,9vw,64px)/1 "Great Vibes",cursive;color:var(--gold)}
+.intro p{margin:0;color:var(--mute);font-size:17px}
+.intro p b{color:var(--ink);font-weight:600}
+</style>
+<div class="snow" aria-hidden="true"></div><div class="snow s2" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5"></canvas>
+
+<main class="stage" id="stage">
+  <div id="wrapView" style="display:grid;justify-items:center;gap:22px">
+    <div class="intro" id="intro">
+      <img src="Images/logo.png" alt="SB Autoworks logo">
+      <h1>A gift for you</h1>
+      <p id="fromLine">From <b id="fromName">someone special</b>, with love</p>
+    </div>
+
+<style>
+.giftbtn{position:relative;width:min(70vw,280px);aspect-ratio:1/1.02;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 28px 30px rgba(0,0,0,.5));animation:bob 2.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.giftbtn:focus-visible{outline:3px solid var(--gold);outline-offset:10px;border-radius:12px}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1.2deg)}}
+.giftbtn.shake{animation:shake .55s ease-in-out}
+@keyframes shake{20%{transform:rotate(-6deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+.box{position:absolute;left:6%;right:6%;bottom:0;height:64%;border-radius:8px;background:linear-gradient(90deg,var(--red2),var(--red) 30%,#d9324a 55%,var(--red2));overflow:hidden}
+.box::before{content:"";position:absolute;inset:0 auto 0 50%;width:17%;transform:translateX(-50%);background:linear-gradient(90deg,#c98b2a,var(--gold) 45%,#ffd88f 55%,#c98b2a)}
+.box::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 22%)}
+.lid{position:absolute;left:0;right:0;top:20%;height:20%;border-radius:8px;background:linear-gradient(90deg,var(--red2),#d9324a 40%,var(--red) 60%,var(--red2));transform-origin:20% 100%;transition:transform .9s cubic-bezier(.2,.8,.3,1),opacity .9s}
+.lid::before{content:"";position:absolute;inset:0 auto 0 50%;width:15.5%;transform:translateX(-50%);background:linear-gradient(90deg,#c98b2a,var(--gold) 45%,#ffd88f 55%,#c98b2a)}
+.bow{position:absolute;left:50%;bottom:30%;width:62%;transform:translateX(-50%)}
+.tag{position:absolute;right:-2%;top:46%;width:30%;transform:rotate(14deg);transform-origin:top left;transition:opacity .4s}
+.open .lid{transform:translate(40%,-170%) rotate(38deg);opacity:0}
+.open .tag{opacity:0}
+.open .glow{opacity:1;transform:translateX(-50%) scale(1.3)}
+.glow{position:absolute;left:50%;bottom:40%;width:120%;aspect-ratio:1;transform:translateX(-50%) scale(.4);border-radius:50%;background:radial-gradient(circle,rgba(255,214,140,.95) 0%,rgba(255,189,89,.4) 30%,transparent 65%);opacity:0;transition:opacity .5s .25s,transform .9s .25s;pointer-events:none}
+.hint{font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
+.hint i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:ping 1.4s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,189,89,.7)}100%{box-shadow:0 0 0 14px rgba(255,189,89,0)}}
+</style>
+    <button class="giftbtn" id="gift" aria-label="Tap to unwrap your gift">
+      <span class="glow"></span>
+      <span class="box"></span>
+      <span class="lid">
+        <svg class="bow" viewBox="0 0 120 70" aria-hidden="true">
+          <path d="M60 52 C40 18 8 10 10 34 C12 52 40 54 60 52 Z" fill="#e2a640"/><path d="M60 52 C80 18 112 10 110 34 C108 52 80 54 60 52 Z" fill="#ffbd59"/>
+          <path d="M60 52 C46 30 24 26 24 36 C25 46 44 50 60 52 Z" fill="#c98b2a" opacity=".55"/><path d="M60 52 C74 30 96 26 96 36 C95 46 76 50 60 52 Z" fill="#c98b2a" opacity=".45"/>
+          <path d="M56 52 L44 70 L52 68 L58 58 Z M64 52 L76 70 L68 68 L62 58 Z" fill="#e2a640"/><ellipse cx="60" cy="52" rx="9" ry="8" fill="#ffd88f"/>
+        </svg>
+      </span>
+      <svg class="tag" viewBox="0 0 60 80" aria-hidden="true"><path d="M8 14 L30 2 L52 14 L52 76 L8 76 Z" fill="#f6f3ec"/><circle cx="30" cy="14" r="4" fill="#9e1528"/><text x="30" y="44" text-anchor="middle" font-family="Great Vibes" font-size="17" fill="#9e1528">For</text><text x="30" y="62" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="11" fill="#0f2a1d" id="tagName">YOU</text></svg>
+    </button>
+    <p class="hint" id="hint"><i></i>Tap to unwrap</p>
+  </div>
+
+<style>
+.cert{position:relative;width:min(92vw,460px);border:2px solid var(--gold);border-radius:20px;padding:30px 26px 26px;background:radial-gradient(ellipse at 50% 0%,#1f5639 0%,#0f2a1d 50%,#08140e 100%);box-shadow:0 30px 70px rgba(0,0,0,.55);display:grid;justify-items:center;gap:10px;opacity:0;transform:translateY(60px) scale(.92);transition:opacity .7s .55s,transform .8s .55s cubic-bezier(.2,.9,.3,1.15)}
+.cert.show{opacity:1;transform:none}
+.cert img{width:110px}
+.cert .xmas{font:400 46px/1 "Great Vibes",cursive;color:var(--gold)}
+.cert .lead{margin:0;color:#dfe4df;font-size:17px}
+.cert h2{margin:-4px 0 0;font:800 clamp(46px,12.5vw,76px)/.95 "Barlow Condensed",sans-serif;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.pkg{font:700 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--gold);color:#111;border-radius:999px;padding:9px 20px}
+.tf{width:100%;display:grid;gap:8px;margin-top:6px;text-align:left}
+.tf div{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid #4d6656;padding-bottom:5px;font:600 22px "Barlow Condensed",sans-serif}
+.tf span{width:54px;color:var(--mute);font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+.code{width:100%;border:2px dashed var(--gold);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(0,0,0,.3);margin-top:6px}
+.code small{font:700 13px "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.code b{font:800 clamp(22px,6.4vw,30px) "Barlow Condensed",sans-serif;letter-spacing:.04em;white-space:nowrap}
+.note{margin:2px 0 0;font:700 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px;width:100%}
+.actions a,.actions button{flex:1 1 150px;min-height:48px;border-radius:10px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;display:grid;place-items:center;text-decoration:none;cursor:pointer;border:1px solid #4d6656;background:#0b1a12;color:var(--ink);padding:0 14px}
+.actions a.main{background:var(--gold);border-color:var(--gold);color:#111}
+.actions :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.small{margin:6px 0 0;color:var(--mute);font-size:14px}
+</style>
+  <div id="certView" hidden style="justify-items:center;gap:14px">
+    <article class="cert" id="cert" aria-live="polite">
+      <img src="Images/logo.png" alt="SB Autoworks logo">
+      <div class="xmas">Merry Christmas</div>
+      <p class="lead">Someone booked your car for a</p>
+      <h2>Pro Detail</h2>
+      <div class="pkg" id="cPkg">Signature Detail</div>
+      <div class="tf">
+        <div id="rowTo"><span>To</span><strong id="cTo"></strong></div>
+        <div id="rowFrom"><span>From</span><strong id="cFrom"></strong></div>
+      </div>
+      <div class="code" id="codeBox"><small>Gift code</small><b id="cCode"></b></div>
+      <p class="note">Never expires · Any vehicle · We come to you</p>
+      <div class="actions">
+        <a class="main" href="/#book" id="bookBtn">Book my detail</a>
+        <a href="sms:+18565380407" id="textBtn">Text to book</a>
+        <button id="copyBtn">Copy code</button>
+      </div>
+      <p class="small">Give us your gift code when you book, or call or text (856) 538-0407. Mobile detailing in Vineland, Cumberland County and nearby towns.</p>
+    </article>
+    <button id="replay" style="background:none;border:0;color:var(--mute);font:600 15px Barlow,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px">Wrap it again</button>
+  </div>
+</main>
+
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const gift = $("gift"), wrapView = $("wrapView"), certView = $("certView"), cert = $("cert");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let opened = false;
+
+const q = new URLSearchParams(location.search);
+const clean = (v, n) => (v || "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, n);
+const to = clean(q.get("to"), 30), from = clean(q.get("from"), 30), code = clean(q.get("code"), 20).toUpperCase();
+function pkgName(g){
+  g = clean(g, 30); const k = g.toLowerCase();
+  if (!g) return "Gift Certificate";
+  if (/^refresh/.test(k)) return "Refresh Detail";
+  if (/^signature/.test(k)) return "Signature Detail";
+  if (/^elite/.test(k)) return "Elite Detail";
+  const n = g.replace(/[^0-9.]/g, ""); if (n && /^[$0-9.]+$/.test(g)) return "$" + n + " Gift Card";
+  return g;
+}
+$("cPkg").textContent = pkgName(q.get("gift"));
+if (to) { $("cTo").textContent = to; $("tagName").textContent = to.toUpperCase().slice(0, 9); } else { $("rowTo").hidden = true; }
+if (from) { $("cFrom").textContent = from; $("fromName").textContent = from; } else { $("rowFrom").hidden = true; $("fromLine").textContent = "Someone booked something special for you"; }
+if (code) { $("cCode").textContent = code; } else { $("codeBox").hidden = true; $("copyBtn").hidden = true; }
+const msg = "Hi! I got an SB Autoworks gift certificate and I'd like to book my detail." + (code ? " My code is " + code + "." : "");
+$("textBtn").href = "sms:+18565380407?&body=" + encodeURIComponent(msg);
+
+// confetti
+const cv = $("fx"), ctx = cv.getContext("2d"); let parts = [], raf = 0;
+function size(){ cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+const ro = new ResizeObserver(size); ro.observe(document.documentElement); size();
+function burst(){
+  if (reduce) return;
+  const r = gift.getBoundingClientRect(), cx = (r.left + r.width/2) * devicePixelRatio, cy = (r.top + r.height*.45) * devicePixelRatio;
+  const cols = ["#ffbd59","#ffd88f","#c8233a","#f6f3ec","#3a8f5c"];
+  for (let i = 0; i < 160; i++) {
+    const a = Math.random() * Math.PI * 2, s = (4 + Math.random() * 9) * devicePixelRatio;
+    parts.push({x: cx, y: cy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 7 * devicePixelRatio, w: (5 + Math.random()*6) * devicePixelRatio, h: (8 + Math.random()*8) * devicePixelRatio, r: Math.random()*6, vr: (Math.random()-.5)*.4, c: cols[i % cols.length], life: 0});
+  }
+  cancelAnimationFrame(raf); tick();
+}
+function tick(){
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  parts = parts.filter(p => p.life < 220 && p.y < cv.height + 40);
+  for (const p of parts) {
+    p.life++; p.vy += .32 * devicePixelRatio; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = Math.max(0, 1 - p.life / 220);
+    ctx.fillStyle = p.c; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h * Math.abs(Math.cos(p.life / 9))); ctx.restore();
+  }
+  if (parts.length) raf = requestAnimationFrame(tick); else ctx.clearRect(0, 0, cv.width, cv.height);
+}
+
+function open(){
+  if (opened) return; opened = true;
+  $("hint").style.visibility = "hidden";
+  gift.classList.add("shake");
+  setTimeout(() => {
+    gift.classList.remove("shake"); gift.style.animation = "none"; gift.classList.add("open"); burst();
+    $("intro").style.opacity = "0"; $("intro").style.transform = "translateY(-20px)";
+    setTimeout(() => {
+      wrapView.style.display = "none"; certView.hidden = false; certView.style.display = "grid";
+      requestAnimationFrame(() => requestAnimationFrame(() => cert.classList.add("show")));
+      burst();
+      $("cert").querySelector("a.main").focus({preventScroll: true});
+    }, reduce ? 50 : 900);
+  }, reduce ? 0 : 560);
+}
+gift.addEventListener("click", open);
+
+$("replay").addEventListener("click", () => {
+  opened = false; cert.classList.remove("show"); certView.hidden = true; certView.style.display = "none";
+  wrapView.style.display = "grid"; gift.classList.remove("open"); gift.style.animation = "";
+  $("intro").style.opacity = ""; $("intro").style.transform = ""; $("hint").style.visibility = "";
+  scrollTo({top: 0, behavior: "smooth"}); gift.focus({preventScroll: true});
+});
+$("copyBtn").addEventListener("click", async () => {
+  const b = $("copyBtn");
+  try { await navigator.clipboard.writeText($("cCode").textContent); b.textContent = "Copied"; }
+  catch { b.textContent = $("cCode").textContent; }
+  setTimeout(() => b.textContent = "Copy code", 1800);
+});
+}
+</script>
+</body>
+</html>
