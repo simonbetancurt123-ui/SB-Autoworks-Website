@@ -521,3 +521,11 @@ img[style^="--pos"]:not(.hero2-slide) { object-position: var(--pos); }
 .notfound h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); }
 .notfound p { color: var(--muted); max-width: 520px; margin-bottom: 2rem; }
 .notfound-call { margin-top: 2rem; }
+
+/* While the hero's own Call / Text / Book row is on screen, the bottom bar steps aside
+   so the same three buttons never show twice. */
+@media (max-width: 768px) {
+  .m-actionbar { transition: transform .25s ease, visibility .25s; }
+  .hero-row-visible .m-actionbar { transform: translateY(100%); visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .m-actionbar { transition: none; } }

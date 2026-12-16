@@ -182,6 +182,17 @@ const hamburger = document.getElementById('hamburger');
     updateCalc();
   }
 
+  // On phones, hide the bottom bar while the hero's matching Call / Text / Book row is visible.
+  (function () {
+    const row = document.querySelector('.hero-m-actions');
+    if (!row || !('IntersectionObserver' in window)) return;
+    // The top margin skips the area under the fixed header and banner, so the bar returns
+    // as soon as the row slides behind them.
+    new IntersectionObserver(([e]) => {
+      document.body.classList.toggle('hero-row-visible', e.isIntersecting);
+    }, { rootMargin: '-120px 0px 0px 0px' }).observe(row);
+  })();
+
   // On phones, the bottom bar's Book button turns outlined while another gold booking button
   // (hero or form) is on screen, so there is only ever one gold button in view.
   (function () {
