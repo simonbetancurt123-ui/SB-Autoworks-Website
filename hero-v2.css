@@ -105,13 +105,15 @@
 @media (max-width: 768px) {
   .hero2 { min-height: auto; align-items: flex-end; padding: 0 1.5rem 3rem; }
   .hero2-media {
-    position: relative; inset: auto; width: calc(100% + 2.5rem); height: 34vh; min-height: 220px; margin: 6rem -1.5rem 0;
-    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
-            mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+    /* Starts at the very top, under the see-through header and banner, so the
+       photo fills the screen edge to edge with no dark gap, whatever the banner's height. */
+    position: relative; inset: auto; width: calc(100% + 3rem); height: 52vh; height: 52svh; min-height: 380px; max-height: 520px; margin: 0 -1.5rem;
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
   }
   .hero2-slide { object-position: var(--pos-m, 50% 55%); }
   .hero2 { flex-direction: column; align-items: stretch; }
-  .hero2-shade { background: linear-gradient(to bottom, rgba(10,10,10,.75) 0%, rgba(10,10,10,0) 18%); }
+  .hero2-shade { background: none; }
   .hero2-inner { margin-top: -3rem; position: relative; }
   .hero2-rating { margin-bottom: 1rem; font-size: .875rem; }
   .hero2-title { font-size: clamp(2.8rem, 13vw, 4rem); margin-bottom: 1rem; }
