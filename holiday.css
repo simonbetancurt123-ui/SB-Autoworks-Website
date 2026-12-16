@@ -26,10 +26,6 @@ html.holiday .hol-snow { display: block !important; }
   font-size: .875rem; box-shadow: 0 6px 20px rgba(214,51,74,.35); transition: transform .2s; }
 
 
-/* Candy-cane stripe on the trust strip */
-html.holiday .trust-strip { position: relative; }
-html.holiday .trust-strip::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px;
-  background: repeating-linear-gradient(135deg, #d6334a 0 12px, #f5f5f5 12px 24px); }
 
 /* Holiday gift band */
 .hol-band { position: relative; overflow: hidden; isolation: isolate; padding: 6rem 2rem;

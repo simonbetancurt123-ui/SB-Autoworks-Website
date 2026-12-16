@@ -105,9 +105,8 @@
 @media (max-width: 768px) {
   .hero2 { min-height: auto; align-items: flex-end; padding: 0 1.5rem 3rem; }
   .hero2-media {
-    /* Starts at the very top, under the see-through header and banner, so the
-       photo fills the screen edge to edge with no dark gap, whatever the banner's height. */
-    position: relative; inset: auto; width: calc(100% + 3rem); height: 52vh; height: 52svh; min-height: 380px; max-height: 520px; margin: 0 -1.5rem;
+    /* Sits right under the header and banner, edge to edge. */
+    position: relative; inset: auto; width: calc(100% + 3rem); height: 40vh; height: 40svh; min-height: 280px; max-height: 420px; margin: 0 -1.5rem;
     -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
             mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
   }
@@ -168,4 +167,12 @@
   .hero2-title { margin-bottom: 1.5rem; }
   .hero-m-actions { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: .5rem; }
   .hero2-from { margin-top: 1rem; }
+}
+
+/* Phones, home page: the header and holiday banner stay in the page flow (sticky) instead of
+   floating over it, so the photo always starts right under the banner. iPhone Safari can open
+   a page with the content shifted below floating bars, which left a dark gap. */
+@media (max-width: 768px) {
+  .home nav { position: sticky; top: 0; }
+  .home .maint-banner { position: sticky; top: 56px; }
 }
