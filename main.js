@@ -186,9 +186,11 @@ const hamburger = document.getElementById('hamburger');
   (function () {
     const row = document.querySelector('.hero-m-actions');
     if (!row || !('IntersectionObserver' in window)) return;
+    // The top margin skips the area under the fixed header and banner, so the bar returns
+    // as soon as the row slides behind them.
     new IntersectionObserver(([e]) => {
       document.body.classList.toggle('hero-row-visible', e.isIntersecting);
-    }).observe(row);
+    }, { rootMargin: '-120px 0px 0px 0px' }).observe(row);
   })();
 
   // On phones, the bottom bar's Book button turns outlined while another gold booking button
