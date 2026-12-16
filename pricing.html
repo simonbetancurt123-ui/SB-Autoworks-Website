@@ -172,6 +172,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .pq-form input, .pq-form textarea { width: 100%; background: var(--black); border: 1px solid var(--border); color: var(--white); font: inherit; font-size: .875rem; padding: .75rem .75rem; transition: border-color .2s; }
   .pq-form input:focus, .pq-form textarea:focus { outline: none; border-color: var(--gold); }
   .pq-form textarea { min-height: 70px; resize: vertical; }
+  .pq-gift { margin-top: .75rem; }
+  .pq-gift summary { cursor: pointer; color: var(--muted); font-size: .875rem; padding: .75rem 0; }
+  .pq-gift[open] summary { color: var(--white); }
+  .pq-gift-hint { font-size: .875rem; color: var(--muted); margin-top: .5rem; line-height: 1.45; }
   .pq-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
   .pq-form .btn-primary { margin-top: 1rem; }
   .pq-status { font-size: .875rem; margin-top: .75rem; min-height: 1.2em; }
@@ -330,7 +334,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="pq-fine" id="fine">Estimate based on vehicle size and condition. Your final price is confirmed before we start, never after.</p>
 
       <div class="pq-actions">
-        <button type="button" class="btn-primary" id="reqBtn">Request This Quote</button>
+        <button type="button" class="btn-primary" id="reqBtn" aria-controls="pqForm" aria-expanded="false">Book a Detail</button>
         <div class="pq-actions-row">
           <a class="pq-ghost" id="smsBtn" href="sms:+18565380407?&amp;body=Hi%20Simon%2C%20I%27d%20like%20to%20book%20a%20detail."><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>Text It</a>
           <button type="button" class="pq-ghost" id="shareBtn"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>Share</button>
@@ -339,7 +343,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <form class="pq-form" id="pqForm" action="https://formspree.io/f/xjgngbar" method="POST" novalidate>
         <input type="hidden" name="form_source" value="Pricing Page Quote Builder">
-        <input type="hidden" name="_subject" id="fSubject" value="New quote request">
+        <input type="hidden" name="_subject" id="fSubject" value="New booking request">
         <input type="hidden" name="quote_summary" id="fSummary">
         <input type="hidden" name="quote_link" id="fLink">
         <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
@@ -355,9 +359,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <label for="fEmail">Email <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
         <input id="fEmail" name="email" type="email" autocomplete="email">
+        <details class="pq-gift">
+          <summary>Have a gift card or certificate?</summary>
+          <label for="fGift">Certificate or bonus card code</label>
+          <input id="fGift" name="gift_certificate" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SBA-XXXX-XX">
+          <p class="pq-gift-hint">Printed on the card, starting with SBA or BON. We take it off your total when we confirm your day.</p>
+        </details>
         <label for="fNotes">Anything we should know?</label>
         <textarea id="fNotes" name="notes" placeholder="Dog hair in the back seat, coffee stain on the passenger seat..."></textarea>
-        <button type="submit" class="btn-primary" id="fSubmit" style="width:100%;border:0;cursor:pointer">Send My Quote Request</button>
+        <button type="submit" class="btn-primary" id="fSubmit" style="width:100%;border:0;cursor:pointer">Send Booking Request</button>
         <p class="pq-status" id="fStatus" role="status"></p>
       </form>
     </aside>
@@ -660,7 +670,7 @@ function renderSummary() {
   $('smsBtn').href = 'sms:+18565380407' + (/iPhone|iPad|Mac/.test(navigator.userAgent) ? '&' : '?') + 'body=' + encodeURIComponent(body);
   $('fSummary').value = textSummary(q);
   $('fLink').value = shareURL();
-  $('fSubject').value = `Quote request: ${q.pkg.name}, ${veh.name}${q.custom ? '' : ' (' + (q.from ? 'from ' : '') + money(q.total) + ')'}`;
+  $('fSubject').value = `Booking request: ${q.pkg.name}, ${veh.name}${q.custom ? '' : ' (' + (q.from ? 'from ' : '') + money(q.total) + ')'}`;
   history.replaceState(null, '', '?' + shareURL().split('?')[1]);
 }
 
@@ -718,12 +728,12 @@ $('shareBtn').addEventListener('click', async () => {
 $('smsBtn').addEventListener('click', () => track('text_message', { link_location: 'pricing_quote' }));
 
 $('reqBtn').addEventListener('click', () => {
-  const f = $('pqForm'); f.classList.toggle('open');
+  const f = $('pqForm'); f.classList.toggle('open'); $('reqBtn').setAttribute('aria-expanded', f.classList.contains('open'));
   if (f.classList.contains('open')) { track('quote_builder_open'); setTimeout(() => $('fName').focus({ preventScroll: true }), 50); f.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
 });
 $('mbarGo').addEventListener('click', e => {
   e.preventDefault(); $('summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  $('pqForm').classList.add('open');
+  $('pqForm').classList.add('open'); $('reqBtn').setAttribute('aria-expanded', 'true');
 });
 
 $('pqForm').addEventListener('submit', async e => {
@@ -732,6 +742,8 @@ $('pqForm').addEventListener('submit', async e => {
   const missing = ['fName', 'fPhone', 'fVehicle', 'fTown'].filter(id => !$(id).value.trim());
   if (missing.length) { st.className = 'pq-status err'; st.textContent = 'Please fill in your name, phone, vehicle and town.'; $(missing[0]).focus(); return; }
   renderSummary();
+  const gift = $('fGift').value.trim();
+  if (gift) $('fSubject').value += `, gift certificate ${gift.toUpperCase()}`;
   btn.disabled = true; btn.textContent = 'Sending...'; st.className = 'pq-status'; st.textContent = '';
   try {
     const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
@@ -741,7 +753,7 @@ $('pqForm').addEventListener('submit', async e => {
     f.reset(); btn.textContent = 'Sent ✓';
   } catch {
     st.className = 'pq-status err'; st.innerHTML = 'Something went wrong. Please call or text <a href="tel:+18565380407" style="color:inherit">(856) 538-0407</a>.';
-    btn.disabled = false; btn.textContent = 'Send My Quote Request';
+    btn.disabled = false; btn.textContent = 'Send Booking Request';
   }
 });
 

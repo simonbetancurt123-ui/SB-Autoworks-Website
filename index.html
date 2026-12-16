@@ -725,10 +725,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         document.getElementById('holEyebrow').textContent = 'Merry Christmas from SB Autoworks';
         document.getElementById('holTitle').innerHTML = 'Got a Gift <span>Certificate?</span>';
         document.getElementById('holLead').textContent = 'Book your detail and give us the number on your certificate. We come to your home or work anywhere in Vineland, Cumberland County and nearby towns.';
-        var c = document.getElementById('holCta'); c.textContent = 'Book a Detail'; c.href = '#book';
+        var c = document.getElementById('holCta'); c.textContent = 'Book a Detail'; c.href = '/?gift=1#book';
         document.getElementById('holCta2').href = '/gift#policy'; document.getElementById('holCta2').textContent = 'Gift Certificate Policy';
         var bn = document.getElementById('maintBanner'); bn.querySelector('.xmas-sub').textContent = 'Got a gift certificate? Book your detail';
-        var bb = bn.querySelector('.maint-banner-btn'); bb.textContent = 'Book a Detail'; bb.href = '#book';
+        var bb = bn.querySelector('.maint-banner-btn'); bb.textContent = 'Book a Detail'; bb.href = '/?gift=1#book';
         return false;
       }
       var s = Math.floor(l / 1000);
@@ -769,6 +769,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </ul>
         </details>
         <p class="tier-note">Best for: regular maintenance between full details</p>
+        <a class="tier-book" href="/?service=refresh#book" data-service="refresh">Choose Refresh</a>
       </div>
 
       <!-- TIER 2: SIGNATURE (featured) -->
@@ -789,6 +790,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </ul>
         </details>
         <p class="tier-note">Best for: seasonal refresh, pre-sale prep, or just treating your car right</p>
+        <a class="tier-book" href="/?service=signature#book" data-service="signature">Choose Signature</a>
       </div>
 
       <!-- TIER 3: ELITE -->
@@ -808,13 +810,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </ul>
         </details>
         <p class="tier-note">Best for: paint correction, high-value vehicles, show prep</p>
+        <a class="tier-book" href="/?service=elite#book" data-service="elite">Choose Elite</a>
       </div>
 
       <!-- TIER 4: PAINT CORRECTION -->
       <div class="tier-card">
         <div class="tier-name">Paint Correction</div>
         <div class="tier-tagline">Restore your paint's true depth: swirls, scratches, and oxidation removed.</div>
-        <div class="tier-price">Starting at $320, <a class="t-gold" href="#book">Contact for quote</a></div>
+        <div class="tier-price">Starting at $320</div>
         <hr class="tier-divider">
         <details class="tier-details">
           <summary class="tier-summary">What's Included</summary>
@@ -833,6 +836,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </details>
         <p class="tier-note">Best for: vehicles with swirl marks, water spots, light scratches, or faded paint. 1 or 2-step chosen based on your paint's needs.</p>
         <p class="mt-075"><a class="t-small-gold" href="paint-correction.html">Learn more about Paint Correction</a></p>
+        <a class="tier-book" href="/?service=paint-correction#book" data-service="paint-correction">Choose Paint Correction</a>
       </div>
 
       <!-- TIER 5: CERAMIC PRO -->
@@ -858,13 +862,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </details>
         <p class="tier-note">Best for: new vehicles, collectors, long-term paint preservation</p>
         <p class="mt-075"><a class="t-small-gold" href="ceramic-coating.html">Learn more about Ceramic Pro</a></p>
+        <a class="tier-book" href="/?service=ceramic#book" data-service="ceramic">Get a Quote</a>
       </div>
 
       <!-- TIER 5: DISASTER DETAIL -->
       <div class="tier-card" style="border-color:rgba(180,50,50,0.35);">
         <div class="tier-name t-error">Disaster Detail</div>
         <div class="tier-tagline">No judgment. No limits. We've seen worse, and we fixed it.</div>
-        <div class="tier-price t-error">Personalized quote only, <a class="t-error" href="#book">Contact us for pricing</a></div>
+        <div class="tier-price t-error">Personalized quote only</div>
         <hr class="tier-divider">
         <details class="tier-details">
           <summary class="tier-summary">What's Included</summary>
@@ -878,6 +883,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </ul>
         </details>
         <p class="tier-note">Every disaster detail is assessed individually, pricing depends on vehicle condition. Send us photos for an accurate quote.</p>
+        <a class="tier-book" href="/?service=disaster#book" data-service="disaster">Get a Quote</a>
       </div>
 
     </div>
@@ -957,7 +963,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="area-note">Not seeing your town? Reach out. We may still be able to come to you.</p>
       </div>
 
-      <div class="booking-box" id="book">
+      <div class="booking-box" id="book" tabindex="-1">
         <h3>Book a Detail</h3>
         <p>Tell us about your car and where it's parked. Simon will text you back, usually within a few minutes between 7 am and 9 pm, to confirm a time and the final price.</p>
 
@@ -982,20 +988,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <label for="bf-service">Service</label>
               <select id="bf-service" name="service" required>
                 <option value="">Choose a package</option>
-                <option value="Refresh ($115-$160)" data-key="refresh">Refresh ($115–$160)</option>
-                <option value="Signature ($165-$195)" data-key="signature">Signature ($165–$195)</option>
-                <option value="Elite ($265-$295)" data-key="elite">Elite ($265–$295)</option>
-                <option value="Paint Correction (from $320)" data-key="paint-correction">Paint Correction (from $320)</option>
-                <option value="Ceramic Pro (from $1,150)" data-key="ceramic">Ceramic Pro (from $1,150)</option>
-                <option value="Disaster Detail (custom quote)" data-key="disaster">Disaster Detail (custom quote)</option>
-                <option value="Not sure yet" data-key="unsure">Not sure yet</option>
+                <option value="Refresh ($115-$160)" data-key="refresh" data-note="Refresh: $115 for a car, $135 for a midsize SUV or truck, $160 for a large SUV, truck or van.">Refresh ($115–$160)</option>
+                <option value="Signature ($165-$195)" data-key="signature" data-note="Signature: $165 for a car, $180 for a midsize SUV or truck, $195 for a large SUV, truck or van.">Signature ($165–$195)</option>
+                <option value="Elite ($265-$295)" data-key="elite" data-note="Elite: $265 for a car, $280 for a midsize SUV or truck, $295 for a large SUV, truck or van.">Elite ($265–$295)</option>
+                <option value="Paint Correction (from $320)" data-key="paint-correction" data-note="Paint Correction starts at $320. The price depends on how deep the swirls and scratches go.">Paint Correction (from $320)</option>
+                <option value="Ceramic Pro (from $1,150)" data-key="ceramic" data-note="Ceramic Pro starts at $1,150, with a maintenance plan included.">Ceramic Pro (from $1,150)</option>
+                <option value="Disaster Detail (custom quote)" data-key="disaster" data-note="Disaster Details are priced after we see the car. Text a few photos to (856) 538-0407 for the fastest quote.">Disaster Detail (custom quote)</option>
+                <option value="Not sure yet" data-key="unsure" data-note="No problem. Tell us a little about the car and we'll suggest the right package.">Not sure yet</option>
               </select>
             </div>
           </div>
+          <p class="form-price" id="bf-price" aria-live="polite" hidden></p>
           <div class="form-field">
             <label for="bf-town">Town</label>
             <input id="bf-town" type="text" name="location" autocomplete="address-level2" placeholder="Vineland" required>
           </div>
+          <details class="form-more form-gift" id="bf-gift-box">
+            <summary>Have a gift card or certificate?</summary>
+            <div class="form-field">
+              <label for="bf-gift">Certificate or bonus card code</label>
+              <input id="bf-gift" type="text" name="gift_certificate" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SBA-XXXX-XX">
+              <p class="form-hint">Printed on the card, starting with SBA or BON. We take it off your total when we confirm your day.</p>
+            </div>
+          </details>
           <details class="form-more">
             <summary>Add email, a preferred day or notes (optional)</summary>
             <div class="form-row">

@@ -497,7 +497,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h3>Got an SB Autoworks gift certificate?</h3>
         <p style="color:rgba(245,245,245,.8);">Book your detail and give us the number on your certificate.</p>
       </div>
-      <a href="/#book" class="btn-primary">Book a Detail</a>
+      <a href="/?gift=1#book" class="btn-primary">Book a Detail</a>
     </div>
   </div>
 </section>
@@ -618,7 +618,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (left <= 0) {
       $('cdLabel').textContent = 'Merry Christmas from SB Autoworks';
       $('countdown').querySelector('.countdown-grid').classList.add('is-hidden');
-      $('cdNote').innerHTML = 'Got a certificate? <a class="t-gold" href="/#book">Book a Detail</a>. Certificates are still available any time of year.';
+      $('cdNote').innerHTML = 'Got a certificate? <a class="t-gold" href="/?gift=1#book">Book a Detail</a>. Certificates are still available any time of year.';
       $('heroChip').textContent = 'Gift certificates are available all year';
       $('bannerText').textContent = 'Got a gift certificate? Book your detail any time.';
       if (now > BONUS_END) { $('bonusStrip').classList.add('is-hidden'); }

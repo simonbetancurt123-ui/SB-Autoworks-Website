@@ -71,6 +71,10 @@
   .tier-list li.bonus { color: var(--gold-light); }
   .tier-list li.bonus .check { color: var(--gold-light); }
   .tier-note { font-size: .875rem; color: var(--muted); margin-top: 1.5rem; }
+  /* Package card link into the booking form (outlined: gold fill stays reserved for Book a Detail) */
+  .tier-card > :nth-last-child(2) { margin-bottom: 1.5rem; }
+  .tier-book { margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: .75rem 1rem; border: 1px solid rgba(245,245,245,0.25); color: var(--white); font-family: var(--font-display); font-weight: 700; font-size: 1rem; text-decoration: none; transition: border-color .2s, color .2s; }
+  .tier-book:hover, .tier-book:focus-visible { border-color: var(--gold); color: var(--gold); }
 
   /* ADDONS */
   .addons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 0; padding-top: 0; }
@@ -205,8 +209,13 @@
   .form-or-divider span { font-family: var(--font-display); font-size: .875rem; font-weight: 700; color: var(--muted); }
   @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
   .form-more { margin: .25rem 0 1.5rem; }
-  .form-more summary { cursor: pointer; color: var(--muted); font-size: 1rem; padding: .5rem 0; }
+  .form-more summary { cursor: pointer; color: var(--muted); font-size: 1rem; padding: .625rem 0; } /* 44px tap target */
   .form-more[open] summary { margin-bottom: 1rem; }
+  .form-gift { margin-bottom: 0; }
+  .booking-box .form-price { margin: -.25rem 0 0; color: var(--white); }
+  .booking-box .form-hint { margin: .5rem 0 0; }
+  .booking-box { scroll-margin-top: 9rem; } /* clears the fixed header and banner so "Book a Detail" shows */
+  .booking-box:focus:not(:focus-visible) { outline: none; }
   .booking-policies { list-style: none; margin: 1.5rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid var(--border); display: grid; gap: .5rem; font-size: .875rem; color: var(--muted); line-height: 1.5; }
   .booking-link { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.5rem; border: 1px solid var(--border); text-decoration: none; color: var(--white); font-family: var(--font-display); font-weight: 700; font-size: .875rem; transition: border-color .2s, color .2s; }
   .booking-link:hover { border-color: var(--gold); color: var(--gold); }
