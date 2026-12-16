@@ -22,11 +22,8 @@ html.holiday .maint-banner.hol-only { display: flex !important; }
 html.holiday .hol-snow { display: block !important; }
 
 /* Gift chip above the hero headline */
-.hero-gift-chip { align-items: center; gap: .5rem; margin-bottom: 1rem; padding: .45rem .95rem; border-radius: 999px;
   background: #d6334a; color: #fff; text-decoration: none; font-family: var(--font-display); font-weight: 700;
   font-size: .8rem; box-shadow: 0 6px 20px rgba(214,51,74,.35); transition: transform .2s; }
-.hero-gift-chip:hover { }
-html.holiday .hero-gift-chip { display: inline-flex !important; }
 
 
 /* Candy-cane stripe on the trust strip */
@@ -66,7 +63,6 @@ html.holiday section.hol-band { display: block !important; }
   .hol-band { padding: 3.5rem 1.25rem; }
   .hol-band-inner { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .hol-holly { width: 84px; height: 63px; }
-  .hero-gift-chip { font-size: .72rem; letter-spacing: .1em; }
 }
 
 /* Merry Christmas top banner (uses the existing holiday bar, so no extra strip) */
