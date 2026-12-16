@@ -47,7 +47,7 @@ const hamburger = document.getElementById('hamburger');
       });
 
       if (response.ok) {
-        leadStatus.textContent = '✓ Got it — your 10% off code is on its way to your inbox.';
+        leadStatus.textContent = 'Sent. Your 10% off code is on its way to your inbox.';
         leadStatus.className = 'form-status success';
         trackEvent('generate_lead', { form_name: 'discount_signup' });
         leadForm.reset();
@@ -55,7 +55,7 @@ const hamburger = document.getElementById('hamburger');
         throw new Error('Submission failed');
       }
     } catch (err) {
-      leadStatus.textContent = 'Something went wrong — please call or text us at (856) 538-0407 instead.';
+      leadStatus.textContent = 'That didn\'t go through. Check your connection and try again, or text (856) 538-0407 for the code.';
       leadStatus.className = 'form-status error';
     } finally {
       leadSubmitBtn.disabled = false;
@@ -151,7 +151,29 @@ const hamburger = document.getElementById('hamburger');
     updateCalc();
   }
 
-  // QUOTE FORM SUBMISSION
+  // On phones, the bottom bar's Book button turns outlined while another gold booking button
+  // (hero or form) is on screen, so there is only ever one gold button in view.
+  (function () {
+    const targets = document.querySelectorAll('.hero2-cta, #formSubmitBtn');
+    if (!targets.length || !('IntersectionObserver' in window)) return;
+    const seen = new Set();
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+      document.body.classList.toggle('hero-cta-visible', seen.size > 0);
+    });
+    targets.forEach(t => io.observe(t));
+  })();
+
+  // Prefill the service when a package page links here (?service=signature#book)
+  (function () {
+    const key = new URLSearchParams(location.search).get('service');
+    const sel = document.getElementById('bf-service');
+    if (!key || !sel) return;
+    const opt = sel.querySelector('option[data-key="' + key + '"]');
+    if (opt) sel.value = opt.value;
+  })();
+
+  // BOOKING FORM SUBMISSION
   const quoteForm = document.getElementById('quoteForm');
   const formSubmitBtn = document.getElementById('formSubmitBtn');
   const formStatus = document.getElementById('formStatus');
@@ -171,7 +193,7 @@ const hamburger = document.getElementById('hamburger');
       });
 
       if (response.ok) {
-        formStatus.textContent = '✓ Quote request sent! We\'ll reach out within a couple minutes.';
+        formStatus.textContent = 'Booking request sent. Simon will text you shortly to confirm a time.';
         formStatus.className = 'form-status success';
         const pkg = quoteForm.querySelector('[name*="package" i], [name*="service" i]');
         trackEvent('generate_lead', { form_name: 'quote_request', service: pkg ? pkg.value : '' });
@@ -180,11 +202,11 @@ const hamburger = document.getElementById('hamburger');
         throw new Error('Submission failed');
       }
     } catch (err) {
-      formStatus.textContent = 'Something went wrong — please call or text us at (856) 538-0407 instead.';
+      formStatus.textContent = 'Your request didn\'t go through. Check your connection and try again, or call or text (856) 538-0407 and we\'ll book you directly.';
       formStatus.className = 'form-status error';
     } finally {
       formSubmitBtn.disabled = false;
-      formSubmitBtn.textContent = 'Send Quote Request';
+      formSubmitBtn.textContent = 'Send Booking Request';
     }
   });
 
@@ -194,3 +216,28 @@ const hamburger = document.getElementById('hamburger');
     document.getElementById('reviewsGrid').classList.add('show-all');
     reviewsToggle.setAttribute('aria-expanded', 'true');
   });
+
+// BEFORE / AFTER: the range input sets the split; car-name buttons switch pairs
+(function () {
+  const wrap = document.querySelector('.ba');
+  if (!wrap || wrap.hidden) return;
+  wrap.querySelectorAll('.ba-frame').forEach(frame => {
+    const range = frame.querySelector('.ba-range');
+    range.addEventListener('input', () => frame.style.setProperty('--split', range.value + '%'));
+  });
+  const pairs = [...wrap.querySelectorAll('.ba-pair')];
+  if (pairs.length < 2) return;
+  const pick = document.createElement('div');
+  pick.className = 'ba-pick'; pick.setAttribute('role', 'group'); pick.setAttribute('aria-label', 'Choose a car');
+  const show = i => pairs.forEach((p, k) => {
+    p.toggleAttribute('data-off', k !== i);
+    pick.children[k].setAttribute('aria-pressed', String(k === i));
+  });
+  pairs.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = p.dataset.label;
+    b.addEventListener('click', () => show(i));
+    pick.appendChild(b);
+  });
+  wrap.appendChild(pick); show(0);
+})();

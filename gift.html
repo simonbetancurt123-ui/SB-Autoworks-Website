@@ -224,10 +224,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <ul class="nav-links" id="navLinks">
     <li><a href="/#services">Services</a></li>
     <li><a href="/pricing">Pricing</a></li>
-    <li><a href="#packages">Gift Packages</a></li>
-    <li><a href="#how">How It Works</a></li>
-    <li><a href="#policy">Policy</a></li>
-    <li><a href="/#reviews">Reviews</a></li>
+    <li><a href="/#gallery">Our Work</a></li>
+    <li><a href="/#faq">FAQ</a></li>
+    <li><a href="/gift" aria-current="page">Gifts</a></li>
     <li><a href="#order" class="mobile-only-cta">Order a Gift</a></li>
   </ul>
   <a href="#order" class="nav-cta">Order a Gift</a>
@@ -500,7 +499,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h3>Got an SB Autoworks gift certificate?</h3>
         <p style="color:rgba(245,245,245,.8);">Book your detail and give us the number on your certificate.</p>
       </div>
-      <a href="/#book" class="btn-primary">Book My Detail</a>
+      <a href="/#book" class="btn-primary">Book a Detail</a>
     </div>
   </div>
 </section>
@@ -549,6 +548,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <img src="Images/logo-96.webp" width="174" height="96" alt="SB Autoworks" class="footer-logo-img">
       <h3>SB <span>AUTOWORKS</span></h3>
       <p>South Jersey's mobile detailing specialists. Licensed &amp; insured. We bring the shine to your driveway. No drop-off needed.</p>
+      <p>Open 7 am to 9 pm, 7 days a week. Closed Christmas and New Year's Day.</p>
     </div>
     <div class="footer-col">
       <h4>Services</h4>
@@ -603,7 +603,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- MOBILE CALL / TEXT BAR -->
 <div class="m-actionbar" aria-label="Quick contact">
   <a href="tel:+18565380407" class="m-ab-btn">Call</a>
-  <a href="sms:+18565380407" class="m-ab-btn">Text</a>
+  <a href="sms:+18565380407?&amp;body=Hi%20Simon%2C%20I%27d%20like%20to%20book%20a%20detail." class="m-ab-btn">Text</a>
   <a href="#order" class="m-ab-btn m-ab-quote">Order a Gift</a>
 </div>
 
@@ -620,7 +620,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (left <= 0) {
       $('cdLabel').textContent = 'Merry Christmas from SB Autoworks';
       $('countdown').querySelector('.countdown-grid').classList.add('is-hidden');
-      $('cdNote').innerHTML = 'Got a certificate? <a href="/#book" style="color:var(--gold);">Book your detail</a>. Certificates are still available any time of year.';
+      $('cdNote').innerHTML = 'Got a certificate? <a href="/#book" style="color:var(--gold);">Book a Detail</a>. Certificates are still available any time of year.';
       $('heroChip').textContent = 'Gift certificates are available all year';
       $('bannerText').textContent = 'Got a gift certificate? Book your detail any time.';
       if (now > BONUS_END) { $('bonusStrip').classList.add('is-hidden'); }

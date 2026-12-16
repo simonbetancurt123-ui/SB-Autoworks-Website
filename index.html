@@ -59,6 +59,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "description": "Professional mobile car detailing service serving South Jersey. Specializing in ceramic coatings, paint correction, interior and exterior detailing, and maintenance plans.",
   "url": "https://sbautoworks.com",
   "telephone": "+18565380407",
+  "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "07:00", "closes": "21:00"}],
+  "geo": {"@type": "GeoCoordinates", "latitude": 39.4864, "longitude": -75.0260},
   "email": "sbautoworksnj@gmail.com",
   "priceRange": "$$",
   "currenciesAccepted": "USD",
@@ -431,10 +433,50 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "What are your hours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "7 am to 9 pm, seven days a week. We're closed on major holidays like Christmas Day and New Year's Day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if it rains on my appointment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rescheduling for weather is always free. If the forecast looks bad, we'll reach out to you first, so you don't have to chase us."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a deposit? What if I have to cancel or miss my appointment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A deposit holds your appointment. If something comes up, even with less than 24 hours' notice or if you forget the appointment entirely, we don't charge a penalty. We hold your deposit, and it goes toward your detail whenever you rebook."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I'm not happy with something?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tell us. Anything you find on the vehicle that you don't like, we come back and fix. If we ever damage something, we repair it and our insurance pays for it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I get my car ready?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Make sure we can reach the car and take out anything valuable. That's it. We bring the water, power and products."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Do you need access to water or electricity at my location?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nope \u2014 we're fully self-contained and bring everything we need. That said, if you'd like to supply your own water we're happy to offer a discount for that. Just let us know when you book."
+        "text": "Nope, we're fully self-contained and bring everything we need. That said, if you'd like to supply your own water we're happy to offer a discount for that. Just let us know when you book."
       }
     },
     {
@@ -442,7 +484,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "How long does a typical detail take?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Most details run around 3.5 hours, though that can vary depending on the service and the condition of the vehicle. We never rush a job \u2014 we take whatever time it needs to get it right."
+        "text": "Most details run around 3.5 hours, though that can vary depending on the service and the condition of the vehicle. We never rush a job, we take whatever time it needs to get it right."
       }
     },
     {
@@ -450,7 +492,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "What areas do you service?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We're based in South Jersey and service Cumberland County and surrounding areas within about an hour of Vineland \u2014 including Bridgeton, Millville, Woodbury, Glassboro, Hammonton, and more. Not sure if we reach you? Just reach out and we'll let you know."
+        "text": "We're based in South Jersey and service Cumberland County and surrounding areas within about an hour of Vineland, including Bridgeton, Millville, Woodbury, Glassboro, Hammonton, and more. Not sure if we reach you? Just reach out and we'll let you know."
       }
     },
     {
@@ -458,7 +500,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "How much does a detail cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Pricing depends on the service and the size and condition of your vehicle. Our packages start at $115 for a Refresh detail and go up from there \u2014 Paint Correction starts at $320 and Ceramic Pro starts at $1,150. Add-ons are available starting at $25. DM us or give us a call and we'll get you a quote fast."
+        "text": "Pricing depends on the service and the size and condition of your vehicle. Our packages start at $115 for a Refresh detail and go up from there, Paint Correction starts at $320 and Ceramic Pro starts at $1,150. Add-ons are available starting at $25. DM us or give us a call and we'll get you a quote fast."
       }
     },
     {
@@ -466,7 +508,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "What's the difference between a regular wash and a professional detail?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A regular wash might seem like a good alternative but the equipment and chemicals used at most car washes actually cause damage over time \u2014 creating swirl marks, water spots, and stripping your paint's protection. A professional detail is backed by years of experience and the right products, which means we're not just cleaning your car, we're protecting and restoring it. It's less of an expense and more of an investment."
+        "text": "A regular wash might seem like a good alternative but the equipment and chemicals used at most car washes actually cause damage over time, creating swirl marks, water spots, and stripping your paint's protection. A professional detail is backed by years of experience and the right products, which means we're not just cleaning your car, we're protecting and restoring it. It's less of an expense and more of an investment."
       }
     },
     {
@@ -474,7 +516,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "Can you detail my car if it's extremely dirty or neglected?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Absolutely \u2014 that's exactly what our Disaster Detail package is for. No judgment here, we've seen it all. Heavy pet hair, severe stains, major odors, excessive debris \u2014 we handle it all with multiple steam clean passes, ozone and bio bomb odor treatment, and a thorough deep clean from top to bottom. Every disaster detail is quoted individually so reach out and send us some photos and we'll put together a price for you."
+        "text": "Absolutely, that's exactly what our Disaster Detail package is for. No judgment here, we've seen it all. Heavy pet hair, severe stains, major odors, excessive debris, we handle it all with multiple steam clean passes, ozone and bio bomb odor treatment, and a thorough deep clean from top to bottom. Every disaster detail is quoted individually so reach out and send us some photos and we'll put together a price for you."
       }
     },
     {
@@ -482,7 +524,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "Do you detail SUVs, trucks, and vans or just regular cars?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We detail everything \u2014 sedans, SUVs, minivans, pickup trucks, work trucks, and fleet vehicles. Pricing may vary by size but no vehicle is too big or too small for us."
+        "text": "We detail everything, sedans, SUVs, minivans, pickup trucks, work trucks, and fleet vehicles. Pricing may vary by size but no vehicle is too big or too small for us."
       }
     },
     {
@@ -490,15 +532,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "How often should I get my car detailed?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A good rule of thumb is to book a detail when you start noticing smells or losing visibility on your mirrors and glass. That said we recommend at least every 2 months to keep your vehicle in the best shape. If you really want to protect your investment we offer maintenance plans that give you significant discounts and keep your car looking its best year round \u2014 ask us about it when you book."
+        "text": "A good rule of thumb is to book a detail when you start noticing smells or losing visibility on your mirrors and glass. That said we recommend at least every 2 months to keep your vehicle in the best shape. If you really want to protect your investment we offer maintenance plans that give you significant discounts and keep your car looking its best year round, ask us about it when you book."
       }
     },
     {
       "@type": "Question",
-      "name": "Is ceramic coating worth it \u2014 and how is it different from wax?",
+      "name": "Is ceramic coating worth it, and how is it different from wax?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Wax sits on top of your paint and wears off within weeks. Ceramic coating chemically bonds to the surface, creating a hard protective layer that repels water, resists scratches, and blocks UV damage for years \u2014 not weeks. It also makes the car significantly easier to maintain between details. If you own a vehicle you care about, ceramic coating is one of the best investments you can make in it. Short answer \u2014 yes, it's absolutely worth it."
+        "text": "Wax sits on top of your paint and wears off within weeks. Ceramic coating chemically bonds to the surface, creating a hard protective layer that repels water, resists scratches, and blocks UV damage for years, not weeks. It also makes the car significantly easier to maintain between details. If you own a vehicle you care about, ceramic coating is one of the best investments you can make in it. Short answer, yes, it's absolutely worth it."
       }
     },
     {
@@ -506,7 +548,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "Will paint correction remove all scratches on my car?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Paint correction removes the vast majority of surface defects \u2014 swirl marks, water spots, light scratches, and oxidation. Scratches that have cut through the clear coat down to the base coat or primer can't be fully corrected through polishing alone and may need touch-up paint. We'll always give you an honest assessment before we start so you know exactly what to expect."
+        "text": "Paint correction removes the vast majority of surface defects, swirl marks, water spots, light scratches, and oxidation. Scratches that have cut through the clear coat down to the base coat or primer can't be fully corrected through polishing alone and may need touch-up paint. We'll always give you an honest assessment before we start so you know exactly what to expect."
       }
     },
     {
@@ -514,7 +556,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "How do I book and how fast do you respond?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You can book through our website, call or text us at (856) 538-0407, or reach out through Instagram or Facebook at @SB_AutoworksNJ. We respond to all inquiries within a couple of minutes."
+        "text": "You can book through our website, call or text us at (856) 538-0407, or reach out through Instagram or Facebook at @SB_AutoworksNJ. We reply within a few minutes between 7 am and 9 pm."
       }
     },
     {
@@ -522,7 +564,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "Are you licensed and insured?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes \u2014 SB Autoworks is fully licensed and insured, and backed by 3+ years of professional detailing experience. You can trust that your vehicle is in good hands from start to finish."
+        "text": "Yes, SB Autoworks is fully licensed and insured, and backed by 3+ years of professional detailing experience. You can trust that your vehicle is in good hands from start to finish."
       }
     },
     {
@@ -530,7 +572,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "Do you offer any discounts?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Absolutely. We offer discounts for fleet clients, maintenance plan members, and customers booking multiple vehicles in one appointment. We also let customers opt out of specific parts of a service they don't need and adjust the price accordingly \u2014 including a discount if you supply your own water."
+        "text": "Absolutely. We offer discounts for fleet clients, maintenance plan members, and customers booking multiple vehicles in one appointment. We also let customers opt out of specific parts of a service they don't need and adjust the price accordingly, including a discount if you supply your own water."
       }
     },
     {
@@ -538,7 +580,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "Can I remove parts of a service to lower the price?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes \u2014 if there's something in a package you don't need, just let us know and we'll remove it and adjust your price. Customers who supply their own water also qualify for a discount on their service."
+        "text": "Yes, if there's something in a package you don't need, just let us know and we'll remove it and adjust your price. Customers who supply their own water also qualify for a discount on their service."
       }
     },
     {
@@ -546,7 +588,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "Do you offer fleet services?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes \u2014 we work with businesses and individuals with multiple vehicles and offer dedicated fleet pricing. Reach out and we'll build a custom plan around your needs."
+        "text": "Yes, we work with businesses and individuals with multiple vehicles and offer dedicated fleet pricing. Reach out and we'll build a custom plan around your needs."
       }
     },
     {
@@ -554,7 +596,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "What are maintenance plans?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Recurring detail packages that keep your vehicle in top shape year round at a discounted rate. Maintenance clients also get priority scheduling. To join, your first detail is booked at regular price to get your vehicle to baseline \u2014 plan pricing starts on your next visit. Ask us about it when you book."
+        "text": "Recurring detail packages that keep your vehicle in top shape year round at a discounted rate. Maintenance clients also get priority scheduling. To join, your first detail is booked at regular price to get your vehicle to baseline, plan pricing starts on your next visit. Ask us about it when you book."
       }
     }
   ]
@@ -573,28 +615,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a href="/gift" class="maint-banner-btn">Shop Gifts</a>
   <button class="maint-banner-close" onclick="document.getElementById('maintBanner').style.display='none'" aria-label="Close">✕</button>
 </div>
-<div class="maint-banner reg-only" id="maintBannerRegular">
-  <p>Save up to 40% on every detail with a maintenance plan.</p>
-  <a href="#maintenance" class="maint-banner-btn">See How</a>
-  <button class="maint-banner-close" onclick="document.getElementById('maintBannerRegular').style.display='none'" aria-label="Close">✕</button>
-</div>
 
 <!-- NAV -->
 <nav>
   <a href="#" class="nav-logo"><img src="Images/logo-96.webp" width="174" height="96" alt="SB Autoworks" class="nav-logo-img">SB <span>AUTOWORKS</span></a>
   <ul class="nav-links" id="navLinks">
-    <li><a href="/gift">Gifts</a></li>
-    <li><a href="#services">Services</a></li>
+    <li><a href="/#services">Services</a></li>
     <li><a href="/pricing">Pricing</a></li>
-    <li><a href="#book">Book Now</a></li>
-    <li><a href="#maintenance">Save 40%</a></li>
-    <li><a href="#faq">FAQ</a></li>
-    <li><a href="#reviews">Reviews</a></li>
-    <li><a href="#gallery">Gallery</a></li>
-    <li><a href="#why">Why Us</a></li>
-    <li><a href="#book" class="mobile-only-cta">Get a Quote</a></li>
+    <li><a href="/#gallery">Our Work</a></li>
+    <li><a href="/#faq">FAQ</a></li>
+    <li><a href="/gift">Gifts</a></li>
+    <li><a href="/#book" class="mobile-only-cta">Book a Detail</a></li>
   </ul>
-  <a href="#book" class="nav-cta">Get a Quote</a>
+  <a href="/#book" class="nav-cta">Book a Detail</a>
   <div class="hamburger" id="hamburger" aria-label="Open menu">
     <span></span><span></span><span></span>
   </div>
@@ -616,7 +649,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <div class="hero2-inner">
     <div class="hero2-content">
-      <a href="/gift" class="hero-gift-chip hol-only">Give a detail this Christmas</a>
       <a href="#reviews" class="hero2-rating">
         <span class="hero2-stars">★★★★★</span>
         <span><strong>5.0</strong> on Google from 14 reviews</span>
@@ -695,10 +727,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         document.getElementById('holEyebrow').textContent = 'Merry Christmas from SB Autoworks';
         document.getElementById('holTitle').innerHTML = 'Got a Gift <span>Certificate?</span>';
         document.getElementById('holLead').textContent = 'Book your detail and give us the number on your certificate. We come to your home or work anywhere in Vineland, Cumberland County and nearby towns.';
-        var c = document.getElementById('holCta'); c.textContent = 'Book My Detail'; c.href = '#book';
+        var c = document.getElementById('holCta'); c.textContent = 'Book a Detail'; c.href = '#book';
         document.getElementById('holCta2').href = '/gift#policy'; document.getElementById('holCta2').textContent = 'Gift Certificate Policy';
         var bn = document.getElementById('maintBanner'); bn.querySelector('.xmas-sub').textContent = 'Got a gift certificate? Book your detail';
-        var bb = bn.querySelector('.maint-banner-btn'); bb.textContent = 'Book Now'; bb.href = '#book';
+        var bb = bn.querySelector('.maint-banner-btn'); bb.textContent = 'Book a Detail'; bb.href = '#book';
         return false;
       }
       var s = Math.floor(l / 1000);
@@ -928,61 +960,70 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <div class="booking-box" id="book">
-        <h3>Get a Quote</h3>
-        <div class="trust-badge">Licensed &amp; Insured, 5★ Rated, 3+ Years Experience</div>
-        <p>Fill out the form below and we'll get back to you fast, usually within a couple minutes during business hours.</p>
+        <h3>Book a Detail</h3>
+        <p>Tell us about your car and where it's parked. Simon will text you back, usually within a few minutes between 7 am and 9 pm, to confirm a time and the final price.</p>
 
         <form class="quote-form" id="quoteForm" action="https://formspree.io/f/xjgngbar" method="POST">
+          <input type="hidden" name="form_source" value="Booking request">
           <div class="form-row">
             <div class="form-field">
-              <label>Full Name</label>
-              <input type="text" name="name" placeholder="John Smith" required>
+              <label for="bf-name">Name</label>
+              <input id="bf-name" type="text" name="name" autocomplete="name" required>
             </div>
             <div class="form-field">
-              <label>Phone Number</label>
-              <input type="tel" name="phone" placeholder="(856) 555-0123" required>
+              <label for="bf-phone">Phone</label>
+              <input id="bf-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" required>
             </div>
-          </div>
-          <div class="form-field">
-            <label>Email Address</label>
-            <input type="email" name="email" placeholder="you@email.com" required>
           </div>
           <div class="form-row">
             <div class="form-field">
-              <label>Vehicle (Year, Make, Model)</label>
-              <input type="text" name="vehicle" placeholder="2021 Ford F-150" required>
+              <label for="bf-vehicle">Vehicle (year, make, model)</label>
+              <input id="bf-vehicle" type="text" name="vehicle" placeholder="2021 Ford F-150" required>
             </div>
             <div class="form-field">
-              <label>Service Interested In</label>
-              <select name="service" required>
-                <option value="">Select a package</option>
-                <option value="Refresh ($115-$160)">Refresh ($115–$160)</option>
-                <option value="Signature ($165-$195)">Signature ($165–$195)</option>
-                <option value="Elite ($265-$295)">Elite ($265–$295)</option>
-                <option value="Paint Correction (from $320)">Paint Correction (from $320)</option>
-                <option value="Ceramic Pro (from $1,150)">Ceramic Pro (from $1,150)</option>
-                <option value="Disaster Detail (custom quote)">Disaster Detail (custom quote)</option>
-                <option value="Not sure yet">Not sure yet</option>
+              <label for="bf-service">Service</label>
+              <select id="bf-service" name="service" required>
+                <option value="">Choose a package</option>
+                <option value="Refresh ($115-$160)" data-key="refresh">Refresh ($115–$160)</option>
+                <option value="Signature ($165-$195)" data-key="signature">Signature ($165–$195)</option>
+                <option value="Elite ($265-$295)" data-key="elite">Elite ($265–$295)</option>
+                <option value="Paint Correction (from $320)" data-key="paint-correction">Paint Correction (from $320)</option>
+                <option value="Ceramic Pro (from $1,150)" data-key="ceramic">Ceramic Pro (from $1,150)</option>
+                <option value="Disaster Detail (custom quote)" data-key="disaster">Disaster Detail (custom quote)</option>
+                <option value="Not sure yet" data-key="unsure">Not sure yet</option>
               </select>
             </div>
           </div>
-          <div class="form-row">
-            <div class="form-field">
-              <label>Preferred Date</label>
-              <input type="text" name="preferred_date" placeholder="e.g. This weekend">
-            </div>
-            <div class="form-field">
-              <label>Service Address / Town</label>
-              <input type="text" name="location" placeholder="Vineland, NJ" required>
-            </div>
-          </div>
           <div class="form-field">
-            <label>Additional Notes</label>
-            <textarea name="notes" placeholder="Anything else we should know?"></textarea>
+            <label for="bf-town">Town</label>
+            <input id="bf-town" type="text" name="location" autocomplete="address-level2" placeholder="Vineland" required>
           </div>
-          <button type="submit" class="form-submit-btn" id="formSubmitBtn">Send Quote Request</button>
-          <p class="form-status" id="formStatus"></p>
+          <details class="form-more">
+            <summary>Add email, a preferred day or notes (optional)</summary>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="bf-email">Email</label>
+                <input id="bf-email" type="email" name="email" autocomplete="email">
+              </div>
+              <div class="form-field">
+                <label for="bf-date">Preferred day</label>
+                <input id="bf-date" type="text" name="preferred_date" placeholder="This Saturday">
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="bf-notes">Notes</label>
+              <textarea id="bf-notes" name="notes" placeholder="Pet hair, stains, a gate code, anything we should know"></textarea>
+            </div>
+          </details>
+          <button type="submit" class="form-submit-btn" id="formSubmitBtn">Send Booking Request</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
+
+        <ul class="booking-policies">
+          <li><strong>Rain:</strong> free rescheduling. We'll reach out first.</li>
+          <li><strong>Deposit:</strong> holds your spot. Miss an appointment and we keep it for you, no penalty, until you rebook.</li>
+          <li><strong>Our promise:</strong> anything you don't like, we fix. Any damage we cause is repaired and paid for by our insurance.</li>
+        </ul>
 
         <div class="form-or-divider"><span>Or reach us directly</span></div>
 
@@ -1194,6 +1235,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="faq-list">
 
       <details class="faq-item">
+        <summary class="faq-q">What are your hours?</summary>
+        <div class="faq-a">7 am to 9 pm, seven days a week. We're closed on major holidays like Christmas Day and New Year's Day.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">What if it rains on my appointment?</summary>
+        <div class="faq-a">Rescheduling for weather is always free. If the forecast looks bad, we'll reach out to you first, so you don't have to chase us.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">Do I need a deposit? What if I have to cancel or miss my appointment?</summary>
+        <div class="faq-a">A deposit holds your appointment. If something comes up, even with less than 24 hours' notice or if you forget the appointment entirely, we don't charge a penalty. We hold your deposit, and it goes toward your detail whenever you rebook.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">What if I'm not happy with something?</summary>
+        <div class="faq-a">Tell us. Anything you find on the vehicle that you don't like, we come back and fix. If we ever damage something, we repair it and our insurance pays for it.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">How do I get my car ready?</summary>
+        <div class="faq-a">Make sure we can reach the car and take out anything valuable. That's it. We bring the water, power and products.</div>
+      </details>
+
+      <details class="faq-item">
         <summary class="faq-q">Do you need access to water or electricity at my location?</summary>
         <div class="faq-a">Nope. We're fully self-contained and bring everything we need. That said, if you'd like to supply your own water we're happy to offer a discount for that. Just let us know when you book.</div>
       </details>
@@ -1245,7 +1311,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <details class="faq-item">
         <summary class="faq-q">How do I book and how fast do you respond?</summary>
-        <div class="faq-a">You can book through our website, call or text us at (856) 538-0407, or reach out through Instagram or Facebook at @SB_AutoworksNJ. We respond to all inquiries within a couple of minutes.</div>
+        <div class="faq-a">You can book through our website, call or text us at (856) 538-0407, or reach out through Instagram or Facebook at @SB_AutoworksNJ. We reply within a few minutes between 7 am and 9 pm.</div>
       </details>
 
       <details class="faq-item">
@@ -1450,6 +1516,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="section-inner">
         <h2>The Results</h2>
     <p class="section-sub">Every vehicle gets our full attention from start to finish. Tap any photo to view it full screen.</p>
+    <!-- BEFORE / AFTER
+         Ready for Simon's photos. To turn it on:
+         1. Save each pair as Images/before-after/<name>-before.webp and <name>-after.webp,
+            same angle and same light, landscape (4:3), about 1600 px wide.
+         2. Copy one <figure class="ba-pair"> per car below, fill in the file names, alt text and caption.
+         3. Delete the "hidden" attribute on the <div class="ba"> line.
+         The car-name buttons appear by themselves when there is more than one pair. -->
+    <div class="ba" hidden>
+      <figure class="ba-pair" data-label="Honda Pilot">
+        <div class="ba-frame" style="--split:50%">
+          <img class="ba-after" src="Images/before-after/example-after.webp" width="1600" height="1200" loading="lazy" alt="After: describe the car and what changed">
+          <img class="ba-before" src="Images/before-after/example-before.webp" width="1600" height="1200" loading="lazy" alt="Before: describe the car and the problem">
+          <span class="ba-tag ba-tag-before" aria-hidden="true">Before</span>
+          <span class="ba-tag ba-tag-after" aria-hidden="true">After</span>
+          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+        </div>
+        <figcaption>2019 Honda Pilot, Millville. Elite Detail.</figcaption>
+      </figure>
+    </div>
+
     <div class="gallery-grid">
 
       <div class="gallery-item" onclick="openLightbox(0)">
@@ -1583,7 +1669,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="section-inner">
     <h2>Ready for a <span>Cleaner Car?</span></h2>
     <p>Book in minutes. We respond fast. Your vehicle will thank you.</p>
-    <a href="#book" class="btn-primary btn-lg">Book Your Detail</a>
+    <a href="#book" class="btn-primary btn-lg">Book a Detail</a>
   </div>
 </div>
 
@@ -1594,6 +1680,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <img src="Images/logo-96.webp" width="174" height="96" alt="SB Autoworks" class="footer-logo-img">
       <h3>SB <span>AUTOWORKS</span></h3>
       <p>South Jersey's mobile detailing specialists. Licensed & insured. We bring the shine to your driveway. No drop-off needed.</p>
+      <p>Open 7 am to 9 pm, 7 days a week. Closed Christmas and New Year's Day.</p>
     </div>
     <div class="footer-col">
       <h4>Services</h4>
@@ -1652,8 +1739,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- MOBILE CALL / TEXT BAR -->
 <div class="m-actionbar" aria-label="Quick contact">
   <a href="tel:+18565380407" class="m-ab-btn">Call</a>
-  <a href="sms:+18565380407" class="m-ab-btn">Text</a>
-  <a href="#book" class="m-ab-btn m-ab-quote">Get a Quote</a>
+  <a href="sms:+18565380407?&amp;body=Hi%20Simon%2C%20I%27d%20like%20to%20book%20a%20detail." class="m-ab-btn">Text</a>
+  <a href="#book" class="m-ab-btn m-ab-quote">Book a Detail</a>
 </div>
 
 <script src="main.js" defer></script>
