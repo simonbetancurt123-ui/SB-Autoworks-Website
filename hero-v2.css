@@ -161,10 +161,9 @@
 
 /* Phone opening screen: headline, then Call / Text / Book, then one short line.
    The paragraph, rating chip and big buttons stay on tablet and desktop. */
-.hero-m-actions, .hero2-from .m-only { display: none; }
+.hero-m-actions { display: none; }
 @media (max-width: 768px) {
-  .hero2-sub, .hero2-rating, .hero2 .hero-actions, .hero2-from .d-only { display: none; }
-  .hero2-from .m-only { display: inline; }
+  .hero2-sub, .hero2-rating, .hero2 .hero-actions { display: none; }
   .hero2-title .hero-eyebrow { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .hero2-title { margin-bottom: 1.5rem; }
   .hero-m-actions { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: .5rem; }
