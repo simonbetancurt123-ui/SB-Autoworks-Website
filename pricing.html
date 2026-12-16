@@ -49,9 +49,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "provider": {"@type":"LocalBusiness","@id":"https://sbautoworks.com/#business","name":"SB Autoworks Detailing","telephone":"+18565380407","url":"https://sbautoworks.com"}
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <style>
   /* ───────── PRICING / QUOTE BUILDER (page-specific) ───────── */
@@ -63,7 +61,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .pq-hero h1 .line-gold { color: var(--gold); display: block; }
   .pq-hero-sub { color: var(--muted); max-width: 520px; font-size: 1.05rem; margin-bottom: 2rem; }
   .pq-trust { display: flex; flex-wrap: wrap; gap: .6rem 1.75rem; list-style: none; }
-  .pq-trust li { display: flex; align-items: center; gap: .5rem; font-family: var(--font-display); font-weight: 600; font-size: .8rem; color: rgba(245,245,245,0.75); }
+  .pq-trust li { display: flex; align-items: center; gap: .5rem; font-family: var(--font-display); font-weight: 700; font-size: .8rem; color: rgba(245,245,245,0.75); }
   .pq-trust svg { width: 15px; height: 15px; stroke: var(--gold); fill: none; stroke-width: 2; flex-shrink: 0; }
 
   /* builder layout */
@@ -71,8 +69,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .pq-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,1fr) 380px; gap: 3rem; align-items: start; }
   .pq-step { margin-bottom: 3.25rem; }
   .pq-step-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.25rem; }
-  .pq-step-num { font-family: var(--font-display); font-weight: 800; font-size: .8rem; letter-spacing: .2em; color: var(--gold); border: 1px solid var(--pq-line); padding: .2rem .55rem; }
-  .pq-step-title { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; line-height: 1; }
+  .pq-step-num { font-family: var(--font-display); font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--gold); border: 1px solid var(--pq-line); padding: .2rem .55rem; }
+  .pq-step-title { font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; line-height: 1; }
   .pq-step-hint { font-size: .85rem; color: var(--muted); margin: -.5rem 0 1.25rem; }
 
   /* option tiles */
@@ -92,8 +90,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .pq-opt-sub { font-size: .78rem; color: var(--muted); margin-top: .2rem; line-height: 1.35; }
 
   .pq-seg { display: inline-flex; border: 1px solid var(--border); margin-top: 1.1rem; flex-wrap: wrap; }
-  .pq-seg-label { font-family: var(--font-display); font-size: .72rem; font-weight: 600; color: var(--muted); margin-top: 1.4rem; }
-  .pq-seg button { background: transparent; border: 0; border-right: 1px solid var(--border); color: var(--muted); font-family: var(--font-display); font-weight: 600; font-size: .85rem; padding: .6rem 1.1rem; cursor: pointer; transition: .2s; }
+  .pq-seg-label { font-family: var(--font-display); font-size: .72rem; font-weight: 700; color: var(--muted); margin-top: 1.4rem; }
+  .pq-seg button { background: transparent; border: 0; border-right: 1px solid var(--border); color: var(--muted); font-family: var(--font-display); font-weight: 700; font-size: .85rem; padding: .6rem 1.1rem; cursor: pointer; transition: .2s; }
   .pq-seg button:last-child { border-right: 0; }
   .pq-seg button[aria-pressed="true"] { background: var(--gold); color: var(--black); }
   .pq-seg button:not([aria-pressed="true"]):hover { color: var(--white); }
@@ -102,19 +100,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* package cards */
   .pq-pkgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
   .pq-pkg { display: flex; flex-direction: column; padding: 1.5rem 1.25rem 1.1rem; }
-  .pq-pkg .pq-badge { position: absolute; top: -1px; left: 1.25rem; transform: translateY(-50%); background: var(--gold); color: var(--black); font-family: var(--font-display); font-weight: 800; font-size: .62rem; padding: .22rem .6rem; }
-  .pq-pkg-name { font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; line-height: 1; }
+  .pq-pkg .pq-badge { position: absolute; top: -1px; left: 1.25rem; transform: translateY(-50%); background: var(--gold); color: var(--black); font-family: var(--font-display); font-weight: 700; font-size: .62rem; padding: .22rem .6rem; }
+  .pq-pkg-name { font-family: var(--font-display); font-weight: 700; font-size: 1.45rem; line-height: 1; }
   .pq-pkg-tag { font-size: .78rem; color: var(--muted); margin: .3rem 0 .9rem; line-height: 1.35; min-height: 2.1em; }
-  .pq-pkg-price { font-family: var(--font-display); font-weight: 800; font-size: 2.1rem; color: var(--gold); line-height: 1; letter-spacing: -.01em; }
-  .pq-pkg-price small { font-size: .8rem; font-weight: 600; color: var(--muted); margin-right: .25rem; }
-  .pq-pkg-time { font-size: .72rem; color: var(--muted); margin-top: .35rem; font-family: var(--font-display); font-weight: 600; }
+  .pq-pkg-price { font-family: var(--font-display); font-weight: 700; font-size: 2.1rem; color: var(--gold); line-height: 1; letter-spacing: -.01em; }
+  .pq-pkg-price small { font-size: .8rem; font-weight: 700; color: var(--muted); margin-right: .25rem; }
+  .pq-pkg-time { font-size: .72rem; color: var(--muted); margin-top: .35rem; font-family: var(--font-display); font-weight: 700; }
   .pq-incl { list-style: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: .45rem; }
   .pq-incl li { font-size: .8rem; color: rgba(245,245,245,0.72); display: flex; gap: .5rem; line-height: 1.35; }
   .pq-incl li::before { content: ''; width: 5px; height: 5px; margin-top: .45em; background: var(--gold); transform: rotate(45deg); flex-shrink: 0; }
-  .pq-incl li.pq-inh { color: var(--gold-light); font-weight: 500; }
+  .pq-incl li.pq-inh { color: var(--gold-light); font-weight: 400; }
   .pq-incl li.pq-inh::before { background: transparent; border: 1px solid var(--gold); }
 
-  .pq-special-label { font-family: var(--font-display); font-size: .72rem; font-weight: 600; color: var(--muted); margin: 1.5rem 0 .75rem; display: flex; align-items: center; gap: .75rem; }
+  .pq-special-label { font-family: var(--font-display); font-size: .72rem; font-weight: 700; color: var(--muted); margin: 1.5rem 0 .75rem; display: flex; align-items: center; gap: .75rem; }
   .pq-special-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
   .pq-specials { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
   .pq-special .pq-opt-price { font-family: var(--font-display); font-weight: 700; color: var(--gold); font-size: 1.05rem; margin-top: .55rem; letter-spacing: .03em; }
@@ -144,33 +142,33 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* summary */
   .pq-summary { position: sticky; top: 92px; background: linear-gradient(180deg, #14110b 0%, var(--surface) 40%); border: 1px solid var(--pq-line); padding: 1.75rem 1.6rem 1.5rem; }
   .pq-summary::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-  .pq-sum-label { font-family: var(--font-display); font-size: .72rem; font-weight: 600; color: var(--gold); display: flex; align-items: center; gap: .6rem; }
+  .pq-sum-label { font-family: var(--font-display); font-size: .72rem; font-weight: 700; color: var(--gold); display: flex; align-items: center; gap: .6rem; }
   .pq-sum-label::before { content: ''; width: 1.25rem; height: 1px; background: var(--gold); }
   .pq-sum-veh { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; margin: .6rem 0 1.1rem; line-height: 1.1; }
   .pq-lines { list-style: none; border-top: 1px solid var(--border); }
   .pq-lines li { display: flex; justify-content: space-between; gap: 1rem; padding: .65rem 0; border-bottom: 1px solid var(--border); font-size: .88rem; animation: pqIn .25s ease; }
-  .pq-lines li span:last-child { font-family: var(--font-display); font-weight: 600; letter-spacing: .03em; white-space: nowrap; }
+  .pq-lines li span:last-child { font-family: var(--font-display); font-weight: 700; letter-spacing: .03em; white-space: nowrap; }
   .pq-lines li.pq-disc span:last-child { color: var(--pq-ok); }
   .pq-lines li.pq-empty { color: var(--muted); font-style: italic; }
   @keyframes pqIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
   .pq-total { display: flex; align-items: flex-end; justify-content: space-between; margin: 1.25rem 0 .2rem; }
-  .pq-total-lbl { font-family: var(--font-display); font-weight: 600; font-size: .8rem; color: var(--muted); }
-  .pq-total-num { font-family: var(--font-display); font-weight: 800; font-size: 3rem; color: var(--gold); line-height: .9; letter-spacing: -.02em; }
-  .pq-total-num small { font-size: .9rem; color: var(--muted); font-weight: 600; letter-spacing: .1em; margin-right: .3rem; }
+  .pq-total-lbl { font-family: var(--font-display); font-weight: 700; font-size: .8rem; color: var(--muted); }
+  .pq-total-num { font-family: var(--font-display); font-weight: 700; font-size: 3rem; color: var(--gold); line-height: .9; letter-spacing: -.02em; }
+  .pq-total-num small { font-size: .9rem; color: var(--muted); font-weight: 700; letter-spacing: .1em; margin-right: .3rem; }
   .pq-plan-box { margin-top: .9rem; padding: .85rem 1rem; border: 1px solid rgba(127,212,154,0.25); background: rgba(127,212,154,0.05); font-size: .82rem; line-height: 1.5; }
-  .pq-plan-box strong { color: var(--pq-ok); font-weight: 500; }
+  .pq-plan-box strong { color: var(--pq-ok); font-weight: 400; }
   .pq-fine { font-size: .72rem; color: var(--muted); margin-top: .9rem; line-height: 1.5; }
   .pq-actions { display: grid; gap: .55rem; margin-top: 1.3rem; }
   .pq-actions .btn-primary { text-align: center; border: 0; cursor: pointer; width: 100%; }
   .pq-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
-  .pq-ghost { font-family: var(--font-display); font-weight: 600; font-size: .82rem; background: transparent; color: var(--white); border: 1px solid rgba(245,245,245,0.2); padding: .7rem .5rem; text-align: center; text-decoration: none; cursor: pointer; transition: .2s; display: flex; align-items: center; justify-content: center; gap: .45rem; }
+  .pq-ghost { font-family: var(--font-display); font-weight: 700; font-size: .82rem; background: transparent; color: var(--white); border: 1px solid rgba(245,245,245,0.2); padding: .7rem .5rem; text-align: center; text-decoration: none; cursor: pointer; transition: .2s; display: flex; align-items: center; justify-content: center; gap: .45rem; }
   .pq-ghost:hover { border-color: var(--gold); color: var(--gold); }
   .pq-ghost svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; }
 
   /* request form (inside summary) */
   .pq-form { display: none; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
   .pq-form.open { display: block; animation: pqIn .3s ease; }
-  .pq-form label { display: block; font-family: var(--font-display); font-size: .7rem; font-weight: 600; color: var(--muted); margin: .7rem 0 .3rem; }
+  .pq-form label { display: block; font-family: var(--font-display); font-size: .7rem; font-weight: 700; color: var(--muted); margin: .7rem 0 .3rem; }
   .pq-form input, .pq-form textarea { width: 100%; background: var(--black); border: 1px solid var(--border); color: var(--white); font: inherit; font-size: .9rem; padding: .7rem .8rem; transition: border-color .2s; }
   .pq-form input:focus, .pq-form textarea:focus { outline: none; border-color: var(--gold); }
   .pq-form textarea { min-height: 70px; resize: vertical; }
@@ -188,8 +186,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .pq-table { width: 100%; border-collapse: collapse; min-width: 560px; }
   .pq-table th, .pq-table td { padding: .85rem 1rem; border-bottom: 1px solid var(--border); text-align: center; font-size: .88rem; }
   .pq-table th:first-child, .pq-table td:first-child { text-align: left; color: rgba(245,245,245,0.8); }
-  .pq-table thead th { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; background: var(--surface2); }
-  .pq-table thead th span { display: block; font-size: .85rem; color: var(--gold); font-weight: 600; letter-spacing: .04em; margin-top: .15rem; }
+  .pq-table thead th { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; background: var(--surface2); }
+  .pq-table thead th span { display: block; font-size: .85rem; color: var(--gold); font-weight: 700; letter-spacing: .04em; margin-top: .15rem; }
   .pq-table thead th.pq-col-hot { background: #161208; box-shadow: inset 0 2px 0 var(--gold); }
   .pq-table td.pq-col-hot { background: rgba(255,189,89,0.035); }
   .pq-table tbody tr:hover td { background: rgba(255,255,255,0.02); }
@@ -218,7 +216,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .pq-mbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 120; background: rgba(10,10,10,0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--pq-line); padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom)); align-items: center; gap: .75rem; }
     .pq-mbar-total { flex: 1; min-width: 0; }
     .pq-mbar-total small { display: block; font-family: var(--font-display); font-size: .65rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pq-mbar-total strong { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; color: var(--gold); line-height: 1; }
+    .pq-mbar-total strong { font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; color: var(--gold); line-height: 1; }
     .pq-mbar a { font-family: var(--font-display); font-weight: 700; font-size: .85rem; text-decoration: none; padding: .75rem 1rem; }
     .pq-mbar .pq-mbar-call { border: 1px solid rgba(245,245,245,0.2); color: var(--white); }
     .pq-mbar .pq-mbar-go { background: var(--gold); color: var(--black); }
@@ -251,7 +249,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- NAV -->
 <nav>
-  <a href="/" class="nav-logo"><img src="Images/logo.png" alt="SB Autoworks logo" class="nav-logo-img">SB <span>AUTOWORKS</span></a>
+  <a href="/" class="nav-logo"><img src="Images/logo-96.webp" width="174" height="96" alt="SB Autoworks" class="nav-logo-img">SB <span>AUTOWORKS</span></a>
   <ul class="nav-links" id="navLinks">
     <li><a href="/gift">Gifts</a></li>
     <li><a href="/#services">Services</a></li>
@@ -411,7 +409,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <footer>
   <div class="footer-inner">
     <div class="footer-brand">
-      <img src="Images/logo.png" alt="SB Autoworks logo" class="footer-logo-img">
+      <img src="Images/logo-96.webp" width="174" height="96" alt="SB Autoworks" class="footer-logo-img">
       <h3>SB <span>AUTOWORKS</span></h3>
       <p>South Jersey's mobile detailing specialists. Licensed &amp; insured. We bring the shine to your driveway, no drop-off needed.</p>
     </div>
@@ -432,7 +430,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="footer-col">
       <h4>Connect</h4>
       <ul>
-        <li><a href="tel:8565380407">(856) 538-0407</a></li>
+        <li><a href="tel:+18565380407">(856) 538-0407</a></li>
         <li><a href="mailto:sbautoworksnj@gmail.com">Email Us</a></li>
         <li><a href="https://www.instagram.com/sb_autoworksnj/" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="https://www.facebook.com/profile.php?id=61578876490644" target="_blank" rel="noopener">Facebook</a></li>
