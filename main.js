@@ -65,15 +65,15 @@ const hamburger = document.getElementById('hamburger');
 
     // GALLERY LIGHTBOX
   const galleryData = [
-    { src: 'Images/Black-Escalade-O.webp', title: 'Black Cadillac Escalade', sub: 'Exterior Detail' },
-    { src: 'Images/Blue-Bronco-O.webp',    title: 'Blue Ford Bronco',         sub: 'Exterior Detail' },
-    { src: 'Images/Green-BMW-I.webp',      title: 'Green BMW',                sub: 'Interior Detail' },
-    { src: 'Images/Green-BMW-O.webp',      title: 'Green BMW',                sub: 'Exterior Detail' },
-    { src: 'Images/Mache-I.webp',          title: 'Ford Mustang Mach-E',      sub: 'Interior Detail' },
-    { src: 'Images/Orange-BMW-I.webp',     title: 'Orange BMW',               sub: 'Interior Detail' },
-    { src: 'Images/Gray-GMC-O.webp',       title: 'GMC Sierra AT4X',          sub: 'Exterior Detail' },
-    { src: 'Images/White-F250-O.webp',     title: 'Ford F-250 Super Duty',    sub: 'Exterior Detail' },
-    { src: 'Images/Black-Escalade-Gloss-O.webp', title: 'Cadillac Escalade',  sub: 'Exterior Detail' },
+    { src: 'Images/sizes/Black-Escalade-O-1600.webp', title: 'Black Cadillac Escalade', sub: 'Exterior Detail' },
+    { src: 'Images/sizes/Blue-Bronco-O-1600.webp',    title: 'Blue Ford Bronco',         sub: 'Exterior Detail' },
+    { src: 'Images/sizes/Green-BMW-I-1600.webp',      title: 'Green BMW',                sub: 'Interior Detail' },
+    { src: 'Images/sizes/Green-BMW-O-1600.webp',      title: 'Green BMW',                sub: 'Exterior Detail' },
+    { src: 'Images/sizes/Mache-I-1600.webp',          title: 'Ford Mustang Mach-E',      sub: 'Interior Detail' },
+    { src: 'Images/sizes/Orange-BMW-I-1600.webp',     title: 'Orange BMW',               sub: 'Interior Detail' },
+    { src: 'Images/sizes/Gray-GMC-O-800.webp',       title: 'GMC Sierra AT4X',          sub: 'Exterior Detail' },
+    { src: 'Images/sizes/White-F250-O-800.webp',     title: 'Ford F-250 Super Duty',    sub: 'Exterior Detail' },
+    { src: 'Images/sizes/Black-Escalade-Gloss-O-800.webp', title: 'Cadillac Escalade',  sub: 'Exterior Detail' },
   ];
 
   let currentIndex = 0;

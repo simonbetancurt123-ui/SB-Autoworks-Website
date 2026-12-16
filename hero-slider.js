@@ -11,17 +11,17 @@
   let i = 0, timer = null;
 
   // Load the rest of the photos only after the first one is up
-  const loadAll = () => slides.forEach(s => { if (s.dataset.src) { s.src = s.dataset.src; delete s.dataset.src; } });
+  const load = s => { if (s.dataset.src) { if (s.dataset.srcset) { s.srcset = s.dataset.srcset; delete s.dataset.srcset; } s.src = s.dataset.src; delete s.dataset.src; } };
+  const loadAll = () => slides.forEach(load);
   if (document.readyState === 'complete') loadAll(); else window.addEventListener('load', loadAll);
 
   function go(n) {
     const prev = slides[i];
     i = (n + slides.length) % slides.length;
     const next = slides[i];
-    if (next.dataset.src) { next.src = next.dataset.src; delete next.dataset.src; }
+    load(next);
     prev.classList.remove('is-active');
-    // restart the zoom animation on the incoming slide
-    next.classList.remove('is-active'); void next.offsetWidth; next.classList.add('is-active');
+    next.classList.add('is-active');
     dots.forEach((d, k) => d.classList.toggle('is-active', k === i));
     capTitle.textContent = next.dataset.title;
     capSub.textContent = next.dataset.sub;
