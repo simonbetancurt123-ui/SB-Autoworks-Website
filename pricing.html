@@ -12,12 +12,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <title>Detailing Prices and Packages | SB Autoworks</title>
-<meta name="description" content="Every SB Autoworks package and price in one place. Pick your vehicle, package and add-ons for an instant estimate, then send it to us. South Jersey.">
+<meta name="description" content="Every SB Autoworks package and price in one place. Answer a few quick questions, see your price, then book it. Mobile detailing in South Jersey.">
 <link rel="canonical" href="https://sbautoworks.com/pricing">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sbautoworks.com/pricing">
 <meta property="og:title" content="Detailing Prices and Packages | SB Autoworks">
-<meta property="og:description" content="Clear prices, no surprises. Build your detail in under a minute and get an instant estimate.">
+<meta property="og:description" content="See your detailing price in under a minute, then book it. Every price confirmed before we start.">
 <meta property="og:image" content="https://sbautoworks.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,7 +25,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Detailing Prices and Packages | SB Autoworks">
-<meta name="twitter:description" content="Clear prices, no surprises. Build your detail in under a minute and get an instant estimate.">
+<meta name="twitter:description" content="See your detailing price in under a minute, then book it. Every price confirmed before we start.">
 <meta name="twitter:image" content="https://sbautoworks.com/og-image.jpg">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -51,200 +51,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </script>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-<style>
-  /* ───────── PRICING / QUOTE BUILDER (page-specific) ───────── */
-  :root { --pq-line: rgba(255,189,89,0.22); --pq-glow: rgba(255,189,89,0.10); --pq-ok: #7fd49a; }
-  .pq-hero { position: relative; padding: 8rem 2rem 4rem; overflow: hidden; background: radial-gradient(ellipse 70% 60% at 85% 0%, rgba(255,189,89,0.08), transparent 70%), linear-gradient(180deg, #0d0b07 0%, var(--black) 100%); border-bottom: 1px solid var(--border); }
-  .pq-hero::after { content: ''; position: absolute; top: 0; bottom: 0; right: 28%; width: 1px; background: linear-gradient(to bottom, transparent, rgba(255,189,89,0.18), transparent); }
-  .pq-hero .section-inner { position: relative; z-index: 1; }
-  .pq-hero h1 { font-size: clamp(3rem, 7vw, 5.5rem); margin-bottom: 1.5rem; }
-  .pq-hero h1 .line-gold { color: var(--gold); display: block; }
-  .pq-hero-sub { color: var(--muted); max-width: 520px; font-size: 1rem; margin-bottom: 2rem; }
-  .pq-trust { display: flex; flex-wrap: wrap; gap: .5rem 2rem; list-style: none; }
-  .pq-trust li { display: flex; align-items: center; gap: .5rem; font-family: var(--font-display); font-weight: 700; font-size: .875rem; color: rgba(245,245,245,0.75); }
-  .pq-trust svg { width: 15px; height: 15px; stroke: var(--gold); fill: none; stroke-width: 2; flex-shrink: 0; }
-
-  /* builder layout */
-  .pq-builder { padding: 4rem 2rem 6rem; }
-  .pq-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,1fr) 380px; gap: 3rem; align-items: start; }
-  .pq-step { margin-bottom: 3rem; }
-  .pq-step-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
-  .pq-step-num { font-family: var(--font-display); font-weight: 700; font-size: .875rem; letter-spacing: .2em; color: var(--gold); border: 1px solid var(--pq-line); padding: .25rem .5rem; }
-  .pq-step-title { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1; }
-  .pq-step-hint { font-size: .875rem; color: var(--muted); margin: -.5rem 0 1.5rem; }
-
-  /* option tiles */
-  .pq-opts { display: grid; gap: .75rem; }
-  .pq-opts.cols-3 { grid-template-columns: repeat(3, 1fr); }
-  .pq-opt { position: relative; text-align: left; background: var(--surface); border: 1px solid var(--border); color: var(--white); padding: 1rem 1rem 1rem; cursor: pointer; font: inherit; transition: border-color .2s, background .2s, transform .15s; }
-  .pq-opt:hover { border-color: rgba(255,189,89,0.35); }
-  .pq-opt:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-  .pq-opt[aria-pressed="true"], .pq-opt[aria-checked="true"] { border-color: var(--gold); background: linear-gradient(180deg, #17120a, #121008); box-shadow: 0 0 0 1px var(--gold) inset, 0 10px 30px -12px var(--pq-glow); }
-  .pq-opt .pq-tick { position: absolute; top: .75rem; right: .75rem; width: 18px; height: 18px; border: 1px solid rgba(245,245,245,0.2); display: grid; place-items: center; transition: .2s; }
-  .pq-opt[aria-pressed="true"] .pq-tick, .pq-opt[aria-checked="true"] .pq-tick { background: var(--gold); border-color: var(--gold); }
-  .pq-tick svg { width: 11px; height: 11px; stroke: var(--black); stroke-width: 3; fill: none; opacity: 0; }
-  .pq-opt[aria-pressed="true"] .pq-tick svg, .pq-opt[aria-checked="true"] .pq-tick svg { opacity: 1; }
-  .pq-veh-icon { height: 34px; margin-bottom: .75rem; }
-  .pq-veh-icon svg { height: 100%; width: auto; stroke: var(--gold); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .pq-opt-name { font-family: var(--font-display); font-weight: 700; font-size: 1rem; line-height: 1.1; }
-  .pq-opt-sub { font-size: .875rem; color: var(--muted); margin-top: .25rem; line-height: 1.35; }
-
-  .pq-seg { display: inline-flex; border: 1px solid var(--border); margin-top: 1rem; flex-wrap: wrap; }
-  .pq-seg-label { font-family: var(--font-display); font-size: .875rem; font-weight: 700; color: var(--muted); margin-top: 1.5rem; }
-  .pq-seg button { background: transparent; border: 0; border-right: 1px solid var(--border); color: var(--muted); font-family: var(--font-display); font-weight: 700; font-size: .875rem; padding: .5rem 1rem; cursor: pointer; transition: .2s; }
-  .pq-seg button:last-child { border-right: 0; }
-  .pq-seg button[aria-pressed="true"], .pq-seg button[aria-checked="true"] { background: var(--gold); color: var(--black); }
-  .pq-seg button:not([aria-pressed="true"]):not([aria-checked="true"]):hover { color: var(--white); }
-  .pq-note { font-size: .875rem; color: var(--gold-light); margin-top: .75rem; min-height: 1.2em; }
-
-  /* package cards */
-  .pq-pkgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
-  .pq-pkg { display: flex; flex-direction: column; padding: 1.5rem 1.5rem 1rem; }
-  .pq-pkg .pq-badge { position: absolute; top: -1px; left: 1.25rem; transform: translateY(-50%); background: var(--gold); color: var(--black); font-family: var(--font-display); font-weight: 700; font-size: .875rem; padding: .25rem .5rem; }
-  .pq-pkg-name { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1; }
-  .pq-pkg-tag { font-size: .875rem; color: var(--muted); margin: .25rem 0 1rem; line-height: 1.35; min-height: 2.1em; }
-  .pq-pkg-price { font-family: var(--font-display); font-weight: 700; font-size: 2rem; color: var(--gold); line-height: 1; letter-spacing: -.01em; }
-  .pq-pkg-price small { font-size: .875rem; font-weight: 700; color: var(--muted); margin-right: .25rem; }
-  .pq-pkg-time { font-size: .875rem; color: var(--muted); margin-top: .25rem; font-family: var(--font-display); font-weight: 700; }
-  .pq-incl { list-style: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: .5rem; }
-  .pq-incl li { font-size: .875rem; color: rgba(245,245,245,0.72); display: flex; gap: .5rem; line-height: 1.35; }
-  .pq-incl li::before { content: ''; width: 5px; height: 5px; margin-top: .45em; background: var(--gold); transform: rotate(45deg); flex-shrink: 0; }
-  .pq-incl li.pq-inh { color: var(--gold-light); font-weight: 400; }
-  .pq-incl li.pq-inh::before { background: transparent; border: 1px solid var(--gold); }
-
-  .pq-special-label { font-family: var(--font-display); font-size: .875rem; font-weight: 700; color: var(--muted); margin: 1.5rem 0 .75rem; display: flex; align-items: center; gap: .75rem; }
-  .pq-special-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-  .pq-specials { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
-  .pq-special .pq-opt-price { font-family: var(--font-display); font-weight: 700; color: var(--gold); font-size: 1rem; margin-top: .5rem; letter-spacing: .03em; }
-  .pq-more { display: inline-block; margin-top: .5rem; font-size: .875rem; color: var(--gold); text-decoration: none; }
-  .pq-more:hover { text-decoration: underline; }
-
-  /* add-ons */
-  .pq-addons { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; }
-  .pq-addon { display: flex; align-items: center; gap: 1rem; padding: 1rem 1rem; }
-  .pq-addon .pq-tick { position: static; flex-shrink: 0; }
-  .pq-addon-body { flex: 1; min-width: 0; }
-  .pq-addon-price { font-family: var(--font-display); font-weight: 700; color: var(--gold); font-size: 1rem; white-space: nowrap; }
-  .pq-addon[aria-disabled="true"] { opacity: .45; cursor: default; transform: none; }
-  .pq-addon[aria-disabled="true"] .pq-addon-price { color: var(--pq-ok); font-size: .875rem; }
-
-  /* frequency */
-  .pq-freq { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
-  .pq-freq .pq-opt { padding: 1rem 1rem .75rem; text-align: center; }
-  .pq-freq .pq-opt-name { font-size: 1rem; }
-  .pq-freq .pq-save { display: block; font-family: var(--font-display); font-weight: 700; font-size: .875rem; letter-spacing: .08em; color: var(--pq-ok); margin-top: .25rem; }
-  .pq-freq .pq-opt.pq-onetime .pq-save { color: var(--muted); }
-  .pq-freq-off { font-size: .875rem; color: var(--muted); border: 1px dashed var(--border); padding: 1rem 1rem; }
-  .pq-perks { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; list-style: none; margin-top: 1rem; }
-  .pq-perks li { font-size: .875rem; color: rgba(245,245,245,0.7); display: flex; align-items: center; gap: .5rem; }
-  .pq-perks li::before { content: '✓'; color: var(--gold); font-weight: 700; }
-
-  /* summary */
-  .pq-summary { position: sticky; top: 92px; background: linear-gradient(180deg, #14110b 0%, var(--surface) 40%); border: 1px solid var(--pq-line); padding: 2rem 1.5rem 1.5rem; }
-  .pq-summary::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-  .pq-sum-label { font-family: var(--font-display); font-size: .875rem; font-weight: 700; color: var(--gold); display: flex; align-items: center; gap: .5rem; }
-  .pq-sum-label::before { content: ''; width: 1.25rem; height: 1px; background: var(--gold); }
-  .pq-sum-veh { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; margin: .5rem 0 1rem; line-height: 1.1; }
-  .pq-lines { list-style: none; border-top: 1px solid var(--border); }
-  .pq-lines li { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--border); font-size: .875rem; animation: pqIn .25s ease; }
-  .pq-lines li span:last-child { font-family: var(--font-display); font-weight: 700; letter-spacing: .03em; white-space: nowrap; }
-  .pq-lines li.pq-disc span:last-child { color: var(--pq-ok); }
-  .pq-lines li.pq-empty { color: var(--muted); font-style: italic; }
-  @keyframes pqIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-  .pq-total { display: flex; align-items: flex-end; justify-content: space-between; margin: 1.5rem 0 .25rem; }
-  .pq-total-lbl { font-family: var(--font-display); font-weight: 700; font-size: .875rem; color: var(--muted); }
-  .pq-total-num { font-family: var(--font-display); font-weight: 700; font-size: 3rem; color: var(--gold); line-height: .9; letter-spacing: -.02em; }
-  .pq-total-num small { font-size: .875rem; color: var(--muted); font-weight: 700; letter-spacing: .1em; margin-right: .25rem; }
-  .pq-plan-box { margin-top: 1rem; padding: .75rem 1rem; border: 1px solid rgba(127,212,154,0.25); background: rgba(127,212,154,0.05); font-size: .875rem; line-height: 1.5; }
-  .pq-plan-box strong { color: var(--pq-ok); font-weight: 400; }
-  .pq-fine { font-size: .875rem; color: var(--muted); margin-top: 1rem; line-height: 1.5; }
-  .pq-actions { display: grid; gap: .5rem; margin-top: 1.5rem; }
-  .pq-actions .btn-primary { text-align: center; border: 0; cursor: pointer; width: 100%; }
-  .pq-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
-  .pq-ghost { font-family: var(--font-display); font-weight: 700; font-size: .875rem; background: transparent; color: var(--white); border: 1px solid rgba(245,245,245,0.2); padding: .75rem .5rem; text-align: center; text-decoration: none; cursor: pointer; transition: .2s; display: flex; align-items: center; justify-content: center; gap: .5rem; }
-  .pq-ghost:hover { border-color: var(--gold); color: var(--gold); }
-  .pq-ghost svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; }
-
-  /* request form (inside summary) */
-  .pq-form { display: none; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
-  .pq-form.open { display: block; animation: pqIn .3s ease; }
-  .pq-form label { display: block; font-family: var(--font-display); font-size: .875rem; font-weight: 700; color: var(--muted); margin: .75rem 0 .25rem; }
-  .pq-form input, .pq-form textarea { width: 100%; background: var(--black); border: 1px solid var(--border); color: var(--white); font: inherit; font-size: .875rem; padding: .75rem .75rem; transition: border-color .2s; }
-  .pq-form input:focus, .pq-form textarea:focus { outline: none; border-color: var(--gold); }
-  .pq-form textarea { min-height: 70px; resize: vertical; }
-  .pq-gift { margin-top: .75rem; }
-  .pq-gift summary { cursor: pointer; color: var(--muted); font-size: .875rem; padding: .75rem 0; }
-  .pq-gift[open] summary { color: var(--white); }
-  .pq-gift-hint { font-size: .875rem; color: var(--muted); margin-top: .5rem; line-height: 1.45; }
-  .pq-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
-  .pq-form .btn-primary { margin-top: 1rem; }
-  .pq-status { font-size: .875rem; margin-top: .75rem; min-height: 1.2em; }
-  .pq-status.ok { color: var(--pq-ok); }
-  .pq-status.err { color: #ff8a7a; }
-  .pq-toast { position: fixed; left: 50%; bottom: 6rem; transform: translate(-50%, 20px); background: var(--gold); color: var(--black); font-family: var(--font-display); font-weight: 700; font-size: .875rem; padding: .75rem 1rem; opacity: 0; pointer-events: none; transition: .3s; z-index: 300; }
-  .pq-toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-  /* compare table */
-  .pq-compare { background: var(--surface); border-top: 1px solid var(--border); }
-  .pq-table-wrap { overflow-x: auto; border: 1px solid var(--border); }
-  .pq-table { width: 100%; border-collapse: collapse; min-width: 560px; }
-  .pq-table th, .pq-table td { padding: .75rem 1rem; border-bottom: 1px solid var(--border); text-align: center; font-size: .875rem; }
-  .pq-table th:first-child, .pq-table td:first-child { text-align: left; color: rgba(245,245,245,0.8); }
-  .pq-table thead th { font-family: var(--font-display); font-weight: 700; font-size: 1rem; background: var(--surface2); }
-  .pq-table thead th span { display: block; font-size: .875rem; color: var(--gold); font-weight: 700; letter-spacing: .04em; margin-top: .25rem; }
-  .pq-table thead th.pq-col-hot { background: #161208; box-shadow: inset 0 2px 0 var(--gold); }
-  .pq-table td.pq-col-hot { background: rgba(255,189,89,0.035); }
-  .pq-table tbody tr:hover td { background: rgba(255,255,255,0.02); }
-  .pq-y { color: var(--gold); font-weight: 700; }
-  .pq-n { color: rgba(245,245,245,0.2); }
-
-  /* reviews + faq */
-  .pq-reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
-  .pq-review { background: var(--black); padding: 2rem 1.5rem; }
-  .pq-review .stars { color: var(--gold); letter-spacing: .2em; font-size: .875rem; }
-  .pq-review p { font-size: .875rem; color: rgba(245,245,245,0.78); margin: .75rem 0 1rem; line-height: 1.6; }
-  .pq-review cite { font-family: var(--font-display); font-weight: 700; font-style: normal; font-size: .875rem; }
-  .pq-faq { max-width: 780px; }
-  .pq-faq details { border-bottom: 1px solid var(--border); }
-  .pq-faq summary { cursor: pointer; list-style: none; padding: 1rem 0; font-family: var(--font-display); font-weight: 700; font-size: 1rem; display: flex; justify-content: space-between; gap: 1rem; }
-  .pq-faq summary::-webkit-details-marker { display: none; }
-  .pq-faq summary::after { content: '+'; color: var(--gold); font-size: 1.5rem; line-height: 1; transition: transform .2s; }
-  .pq-faq details[open] summary::after { transform: rotate(45deg); }
-  .pq-faq details p { color: var(--muted); font-size: .875rem; padding-bottom: 1rem; max-width: 680px; }
-
-  /* mobile sticky bar */
-  .pq-mbar { display: none; }
-  @media (max-width: 980px) {
-    .pq-grid { grid-template-columns: 1fr; gap: 1rem; }
-    .pq-summary { position: relative; top: 0; }
-    .pq-mbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 120; background: rgba(10,10,10,0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--pq-line); padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom)); align-items: center; gap: .75rem; }
-    .pq-mbar-total { flex: 1; min-width: 0; }
-    .pq-mbar-total small { display: block; font-family: var(--font-display); font-size: .875rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pq-mbar-total strong { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; color: var(--gold); line-height: 1; }
-    .pq-mbar a { font-family: var(--font-display); font-weight: 700; font-size: .875rem; text-decoration: none; padding: .75rem 1rem; }
-    .pq-mbar .pq-mbar-call { border: 1px solid rgba(245,245,245,0.2); color: var(--white); }
-    .pq-mbar .pq-mbar-go { background: var(--gold); color: var(--black); }
-    body { padding-bottom: 76px; }
-    .float-group { display: none; }
-  }
-  @media (max-width: 768px) {
-    .pq-pkgs, .pq-specials, .pq-reviews { grid-template-columns: 1fr; }
-    .pq-freq { grid-template-columns: repeat(2, 1fr); }
-    .pq-addons { grid-template-columns: 1fr; }
-    .pq-hero { padding: 8rem 1.5rem 3rem; }
-    .pq-builder { padding: 3rem 1.5rem 4rem; }
-    .pq-pkg-tag { min-height: 0; }
-  }
-  @media (max-width: 480px) {
-    .pq-opts.cols-3 { grid-template-columns: 1fr; }
-    .pq-opts.cols-3 .pq-opt { display: flex; align-items: center; gap: 1rem; padding: 1rem 1rem; }
-    .pq-opts.cols-3 .pq-veh-icon { margin: 0; height: 26px; flex-shrink: 0; width: 64px; }
-    .pq-form-row { grid-template-columns: 1fr; }
-    .pq-seg { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
-    .pq-seg button { padding: .75rem .25rem; font-size: .875rem; letter-spacing: .04em; }
-  }
-  @media (prefers-reduced-motion: reduce) { .pq-lines li, .pq-form.open { animation: none; } }
-</style>
+<link rel="stylesheet" href="pricing.css">
+<noscript><link rel="stylesheet" href="pricing-nojs.css"></noscript>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -260,131 +68,211 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <li><a href="/#gallery">Our Work</a></li>
     <li><a href="/#faq">FAQ</a></li>
     <li><a href="/gift">Gifts</a></li>
-    <li><a href="#build" class="mobile-only-cta">Book a Detail</a></li>
+    <li><a href="#quote" class="mobile-only-cta">Book a Detail</a></li>
   </ul>
-  <a href="#build" class="nav-cta">Book a Detail</a>
+  <a href="#quote" class="nav-cta">Book a Detail</a>
   <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
 </nav>
 
-<!-- HERO -->
-<header class="pq-hero">
+<main>
+<section class="q-stage" id="quote">
   <div class="section-inner">
-    <div class="hero-eyebrow">Packages &amp; Pricing</div>
-    <h1>Clear Prices.<span class="line-gold">No Surprises.</span></h1>
-    <p class="pq-hero-sub">Build your detail in under a minute. Pick your vehicle, package and extras and watch your estimate update live, then send it straight to us.</p>
-    <ul class="pq-trust">
-      <li><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/></svg>Licensed &amp; Insured</li>
-      <li><svg viewBox="0 0 24 24"><path d="M12 2s6 7 6 12a6 6 0 01-12 0c0-5 6-12 6-12z"/></svg>We Bring Water &amp; Power</li>
-      <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0112 3a7 7 0 017 6.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="10" r="2.5"/></svg>Your Driveway, Your Schedule</li>
-      <li><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>5-Star Rated on Google</li>
-    </ul>
+    <div class="q-intro">
+      <h1>Your price in a minute</h1>
+      <p>Answer a few quick questions and see what your detail costs. Every price is confirmed with you before we start.</p>
+    </div>
+
+    <div class="q-card" id="qCard">
+      <div class="q-bar"><i id="qBar"></i></div>
+      <div class="q-top">
+        <button type="button" class="q-back" id="qBack" hidden aria-label="Previous question"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+        <span class="q-count" id="qCount">Question 1 of 7</span>
+      </div>
+      <div class="q-view" aria-live="polite">
+
+        <div class="q-slide on" data-step="veh">
+          <h2 class="q-h">What are we detailing?</h2>
+          <p class="q-sub">Bigger vehicles take more time and product.</p>
+          <div class="q-grid" role="radiogroup" aria-label="Vehicle size" id="sVeh"></div>
+          <p class="q-note"><strong>How pricing works.</strong> Your price covers what you pick here. If we find something you didn't pick, like pet hair or heavy stains, we'll show you and tell you the cost before we start. If you'd rather not add it, we skip that part.</p>
+        </div>
+
+        <div class="q-slide" data-step="int">
+          <h2 class="q-h">How's the inside?</h2>
+          <p class="q-sub">Pick the photo closest to your vehicle. We'll confirm when we arrive.</p>
+          <div class="q-grid" role="radiogroup" aria-label="Interior condition" id="sInt"></div>
+        </div>
+
+        <div class="q-slide" data-step="ext">
+          <h2 class="q-h">And the outside?</h2>
+          <p class="q-sub">Paint, wheels and glass.</p>
+          <div class="q-grid" role="radiogroup" aria-label="Exterior condition" id="sExt"></div>
+        </div>
+
+        <div class="q-slide" data-step="extras">
+          <h2 class="q-h">Anything extra?</h2>
+          <p class="q-sub">Tap anything that applies, or skip. You'll see every price before you book.</p>
+          <div class="q-chips" id="sExtras"></div>
+          <button type="button" class="btn-primary q-next" data-next>Continue</button>
+        </div>
+
+        <div class="q-slide" data-step="pkg">
+          <h2 class="q-h">Your detail</h2>
+          <p class="q-sub" id="pkgSub">Based on your answers, here's what we recommend.</p>
+          <div class="q-rows" role="radiogroup" aria-label="Package" id="sPkg"></div>
+          <button type="button" class="q-more" id="moreSvc">Looking for paint correction, ceramic coating or a heavy-duty clean?</button>
+          <div class="q-rows q-spec" role="radiogroup" aria-label="Specialty service" id="sSpec" hidden></div>
+          <button type="button" class="btn-primary q-next" data-next>Continue</button>
+        </div>
+
+        <div class="q-slide" data-step="freq">
+          <h2 class="q-h">Keep it clean?</h2>
+          <p class="q-sub">After your first full detail, lighter maintenance visits keep it that way for less. No contract and no sign-up fee.</p>
+          <div class="q-pills" role="radiogroup" aria-label="How often" id="sFreq"></div>
+          <p class="q-fine" id="freqNote"></p>
+          <div id="sLevelWrap" hidden>
+            <p class="q-ask">What should each maintenance visit include?</p>
+            <div class="q-rows" role="radiogroup" aria-label="Maintenance level" id="sLevel"></div>
+            <p class="q-fine">Members also get locked-in pricing, priority scheduling, a free add-on every visit and between-visit spill coverage.</p>
+            <button type="button" class="btn-primary q-next" data-next>Continue</button>
+          </div>
+        </div>
+
+        <div class="q-slide" data-step="book">
+          <h2 class="q-h">Review your detail</h2>
+          <div class="q-cart">
+            <div class="q-cart-head"><span>Your detail</span><span id="cartCount"></span></div>
+            <ul id="cart"></ul>
+            <p class="q-undo" id="cartUndo" hidden></p>
+            <div class="q-cart-tot"><span><span id="estLbl">Estimated total</span><small id="estFor"></small></span><b id="estNum">$0</b></div>
+            <div id="cartPlan"></div>
+          </div>
+          <div class="q-terms">
+            <h3>Before you book</h3>
+            <ul>
+              <li>Your price is based on the vehicle size and condition you chose. If your vehicle doesn't match, we'll show you what's different and confirm the new price before any work starts. You're never charged more without agreeing first.</li>
+              <li>Your price covers only what you picked. If we find something extra, like pet hair, heavy stains or tar, we'll quote it before any work starts.</li>
+              <li>If you decline an extra, that part isn't done. Everything else in your detail is.</li>
+              <li>Some extras are required for some services. Paint correction can't be done safely over heavy tar or contamination, so if a required extra is declined, we may not be able to do that service.</li>
+            </ul>
+          </div>
+          <form class="q-form" id="qForm" action="https://formspree.io/f/xjgngbar" method="POST" novalidate>
+            <input type="hidden" name="form_source" value="Pricing page quote builder">
+            <input type="text" name="_gotcha" class="q-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div><label for="fName">Name</label><input id="fName" name="name" autocomplete="name" required></div>
+            <div><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+            <div><label for="fCar">Year, make and model</label><input id="fCar" name="vehicle" placeholder="2020 Toyota RAV4" required></div>
+            <div><label for="fTown">Town</label><input id="fTown" name="location" autocomplete="address-level2" placeholder="Vineland" required></div>
+            <div class="full"><label for="fDay">Preferred day <span>(optional)</span></label><input id="fDay" name="preferred_date" placeholder="This Saturday morning"></div>
+            <details class="q-gift full">
+              <summary>Have a gift certificate?</summary>
+              <label for="fGift">Certificate code</label>
+              <input id="fGift" name="gift_certificate" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SBA-XXXX-XX">
+            </details>
+            <div class="full"><label for="fNote">Anything we should know? <span>(optional)</span></label><textarea id="fNote" name="notes" rows="3" placeholder="Gate code, a stain on the back seat"></textarea></div>
+            <label class="q-agree full"><input type="checkbox" id="fMatch" name="vehicle_match_policy" value="Understood"> <span>I understand that if my vehicle doesn't match the size or condition I picked, the price is adjusted and confirmed with me before work starts.</span></label>
+            <label class="q-agree full"><input type="checkbox" id="fAgree" name="extras_policy" value="Understood"> <span>I understand that anything I didn't pick is quoted before work starts, and that declining a required extra may mean a service can't be done.</span></label>
+            <div class="full">
+              <button type="submit" class="btn-primary q-next" id="fSend">Send booking request</button>
+              <p class="q-err" id="fErr" role="alert"></p>
+              <p class="q-fine">Your final price is confirmed before we start, never after. Simon will text you to set a time.</p>
+            </div>
+          </form>
+        </div>
+
+        <div class="q-slide" data-step="done">
+          <div class="q-done">
+            <div class="q-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h2 class="q-h">You're all set<span id="doneName"></span></h2>
+            <p class="q-sub">Your booking request is in. Simon will text you shortly to pick a time. Want a more exact price? Text a couple of photos of the vehicle.</p>
+            <div class="q-done-actions">
+              <a class="btn-primary" id="doneText" href="sms:+18565380407">Text photos</a>
+              <button type="button" class="q-ghost" id="doneAgain">Start over</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <p class="q-help" id="qHelp"><span id="qHelpLead">Not sure which to pick?</span> <a href="sms:+18565380407">Text us</a> or <a href="tel:+18565380407">call (856) 538-0407</a> and we'll help you book.</p>
+    </div>
+
+    <div class="q-fallback">
+      <p>The quick quote needs JavaScript. Every price is listed below, and you can <a href="/#book">book a detail</a> or call or text <a href="tel:+18565380407">(856) 538-0407</a>.</p>
+    </div>
   </div>
-</header>
+</section>
 
-<!-- BUILDER -->
-<section class="pq-builder" id="build" style="scroll-margin-top: 70px">
-  <div class="pq-grid">
-    <div class="pq-steps">
+<section class="pq-prices" id="prices">
+  <div class="section-inner">
+    <h2>Every price</h2>
+    <p class="section-sub">Each package builds on the one before it. Prices are for a car, a midsize SUV or truck, and a large SUV, truck or van. A vehicle that needs extra work is priced at the top of the range.</p>
+    <div class="pq-table-wrap">
+      <table class="pq-table">
+        <caption class="sr-only">What each detail package includes</caption>
+        <thead><tr><th scope="col">What's included</th><th scope="col">Refresh<span>$115 / $135 / $160</span></th><th scope="col">Signature<span>$165 / $180 / $195</span></th><th scope="col">Elite<span>$265 / $280 / $295</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Exterior hand wash and dry</th><td><span class="yes">Included</span></td><td><span class="yes">Included</span></td><td><span class="yes">Included</span></td></tr>
+          <tr><th scope="row">Wheels, tires and tire shine</th><td><span class="yes">Included</span></td><td><span class="yes">Included</span></td><td><span class="yes">Included</span></td></tr>
+          <tr><th scope="row">Exterior glass</th><td><span class="yes">Included</span></td><td><span class="yes">Included</span></td><td><span class="yes">Included</span></td></tr>
+          <tr><th scope="row">Interior vacuum</th><td><span class="yes">Included</span></td><td><span class="yes">Included</span></td><td><span class="yes">Included</span></td></tr>
+          <tr><th scope="row">Dash and console wipe-down</th><td><span class="yes">Included</span></td><td><span class="yes">Included</span></td><td><span class="yes">Included</span></td></tr>
+          <tr><th scope="row">Door jambs</th><td><span class="yes">Included</span></td><td><span class="yes">Included</span></td><td><span class="yes">Included</span></td></tr>
+          <tr><th scope="row">Seat and mat shampoo</th><td><span class="no">Not included</span></td><td><span class="yes">Included</span></td><td><span class="yes">Included</span></td></tr>
+          <tr><th scope="row">Leather clean and condition</th><td><span class="no">Not included</span></td><td><span class="yes">Included</span></td><td><span class="yes">Included</span></td></tr>
+          <tr><th scope="row">Trim conditioner</th><td><span class="no">Not included</span></td><td><span class="yes">Included</span></td><td><span class="yes">Included</span></td></tr>
+          <tr><th scope="row">Spray wax and paint sealant</th><td><span class="no">Not included</span></td><td><span class="yes">Included</span></td><td><span class="yes">Included</span></td></tr>
+          <tr><th scope="row">Carpet and headliner steam clean</th><td><span class="no">Not included</span></td><td><span class="no">Not included</span></td><td><span class="yes">Included</span></td></tr>
+          <tr><th scope="row">Clay bar treatment</th><td><span class="no">Not included</span></td><td><span class="no">Not included</span></td><td><span class="yes">Included</span></td></tr>
+          <tr><th scope="row">Iron decontamination</th><td><span class="no">Not included</span></td><td><span class="no">Not included</span></td><td><span class="yes">Included</span></td></tr>
+          <tr><th scope="row">Cabin odor treatment</th><td><span class="no">Not included</span></td><td><span class="no">Not included</span></td><td><span class="yes">Included</span></td></tr>
+          <tr><th scope="row">Ceramic spray coating</th><td><span class="no">Not included</span></td><td><span class="no">Not included</span></td><td><span class="yes">Included</span></td></tr>
+        </tbody>
+      </table>
+    </div>
 
-      <!-- STEP 1 -->
-      <div class="pq-step">
-        <div class="pq-step-head"><span class="pq-step-num">01</span><h2 class="pq-step-title">Your Vehicle</h2></div>
-        <div class="pq-opts cols-3" id="vehOpts" role="radiogroup" aria-label="Vehicle size"></div>
-        <div class="pq-seg-label">How's it looking right now?</div>
-        <div class="pq-seg" id="condOpts" role="radiogroup" aria-label="Vehicle condition"></div>
-        <p class="pq-note" id="condNote"></p>
+    <div class="pq-cols">
+      <div>
+        <h3>Specialty services</h3>
+        <dl class="pq-list">
+          <div><dt><a href="paint-correction.html">Paint Correction</a></dt><dd>from $320</dd></div>
+          <div><dt><a href="ceramic-coating.html">Ceramic Pro coating</a></dt><dd>from $1,150</dd></div>
+          <div><dt><a href="disaster-detail.html">Disaster Detail</a></dt><dd>priced from photos</dd></div>
+        </dl>
       </div>
-
-      <!-- STEP 2 -->
-      <div class="pq-step">
-        <div class="pq-step-head"><span class="pq-step-num">02</span><h2 class="pq-step-title">Choose Your Detail</h2></div>
-        <div class="pq-pkgs" id="pkgOpts" role="radiogroup" aria-label="Detail package"></div>
-        <div class="pq-special-label">Specialty services</div>
-        <div class="pq-specials" id="specialOpts"></div>
-      </div>
-
-      <!-- STEP 3 -->
-      <div class="pq-step">
-        <div class="pq-step-head"><span class="pq-step-num">03</span><h2 class="pq-step-title">Add Extras</h2></div>
-        <p class="pq-step-hint">Optional. Tap to add. Anything already in your package is marked included.</p>
-        <div class="pq-addons" id="addonOpts"></div>
-      </div>
-
-      <!-- STEP 4 -->
-      <div class="pq-step" style="margin-bottom: 0">
-        <div class="pq-step-head"><span class="pq-step-num">04</span><h2 class="pq-step-title">How Often?</h2></div>
-        <p class="pq-step-hint">Keep it clean on a schedule and save up to 40% on every visit. No contracts, no sign-up fee.</p>
-        <div id="freqWrap"></div>
-        <ul class="pq-perks" id="perks">
-          <li>Locked-in pricing</li><li>Priority scheduling</li><li>Free add-on every visit</li><li>Cancel anytime</li>
-        </ul>
+      <div>
+        <h3>Add-ons</h3>
+        <dl class="pq-list">
+          <div><dt>Pet hair removal</dt><dd>from $25</dd></div>
+          <div><dt>Odor elimination</dt><dd>from $25</dd></div>
+          <div><dt>Ceramic spray coating</dt><dd>from $25</dd></div>
+          <div><dt>Tar and sap removal</dt><dd>from $35</dd></div>
+          <div><dt>Water spot treatment</dt><dd>from $45</dd></div>
+          <div><dt>Engine bay detail</dt><dd>from $55</dd></div>
+          <div><dt>Headlight restoration</dt><dd>from $60</dd></div>
+          <div><dt>Seat wash and shampoo</dt><dd>from $65</dd></div>
+        </dl>
+        <p class="pq-small">Seat shampoo comes with Signature and Elite. Odor treatment and ceramic spray come with Elite.</p>
       </div>
     </div>
 
-    <!-- SUMMARY -->
-    <aside class="pq-summary" id="summary" aria-live="polite">
-      <div class="pq-sum-label">Your Estimate</div>
-      <div class="pq-sum-veh" id="sumVeh">Sedan / Coupe</div>
-      <ul class="pq-lines" id="sumLines"></ul>
-      <div class="pq-total">
-        <span class="pq-total-lbl" id="totalLbl">Estimated Total</span>
-        <span class="pq-total-num" id="totalNum">$0</span>
-      </div>
-      <div id="planBox"></div>
-      <p class="pq-fine" id="fine">Estimate based on vehicle size and condition. Your final price is confirmed before we start, never after.</p>
-
-      <div class="pq-actions">
-        <button type="button" class="btn-primary" id="reqBtn" aria-controls="pqForm" aria-expanded="false">Book a Detail</button>
-        <div class="pq-actions-row">
-          <a class="pq-ghost" id="smsBtn" href="sms:+18565380407?&amp;body=Hi%20Simon%2C%20I%27d%20like%20to%20book%20a%20detail."><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>Text It</a>
-          <button type="button" class="pq-ghost" id="shareBtn"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>Share</button>
-        </div>
-      </div>
-
-      <form class="pq-form" id="pqForm" action="https://formspree.io/f/xjgngbar" method="POST" novalidate>
-        <input type="hidden" name="form_source" value="Pricing Page Quote Builder">
-        <input type="hidden" name="_subject" id="fSubject" value="New booking request">
-        <input type="hidden" name="quote_summary" id="fSummary">
-        <input type="hidden" name="quote_link" id="fLink">
-        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-        <div class="pq-form-row">
-          <div><label for="fName">Name</label><input id="fName" name="name" type="text" autocomplete="name" required></div>
-          <div><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" required></div>
-        </div>
-        <label for="fVehicle">Year, Make &amp; Model</label>
-        <input id="fVehicle" name="vehicle" type="text" placeholder="2021 Honda Civic" required>
-        <div class="pq-form-row">
-          <div><label for="fTown">Town</label><input id="fTown" name="town" type="text" placeholder="Vineland" required></div>
-          <div><label for="fDate">Preferred Day</label><input id="fDate" name="preferred_date" type="text" placeholder="This Saturday"></div>
-        </div>
-        <label for="fEmail">Email <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
-        <input id="fEmail" name="email" type="email" autocomplete="email">
-        <details class="pq-gift">
-          <summary>Have a gift card or certificate?</summary>
-          <label for="fGift">Certificate or bonus card code</label>
-          <input id="fGift" name="gift_certificate" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SBA-XXXX-XX">
-          <p class="pq-gift-hint">Printed on the card, starting with SBA or BON. We take it off your total when we confirm your day.</p>
-        </details>
-        <label for="fNotes">Anything we should know?</label>
-        <textarea id="fNotes" name="notes" placeholder="Dog hair in the back seat, coffee stain on the passenger seat..."></textarea>
-        <button type="submit" class="btn-primary" id="fSubmit" style="width:100%;border:0;cursor:pointer">Send Booking Request</button>
-        <p class="pq-status" id="fStatus" role="status"></p>
-      </form>
-    </aside>
+    <h3 class="pq-h3">Maintenance plan, per visit</h3>
+    <p class="pq-small">Your first visit is a full detail at the regular price. After that, each visit is a lighter maintenance visit. Prices are for a car / midsize / large vehicle.</p>
+    <div class="pq-table-wrap">
+      <table class="pq-table pq-plan">
+        <caption class="sr-only">Maintenance plan prices per visit</caption>
+        <thead><tr><th scope="col">Schedule</th><th scope="col">Maintenance</th><th scope="col">Maintenance Plus</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Every 2 weeks</th><td>$85 / $95 / $110</td><td>$110 / $125 / $140</td></tr>
+          <tr><th scope="row">Monthly</th><td>$95 / $110 / $125</td><td>$120 / $135 / $155</td></tr>
+          <tr><th scope="row">Every 6 weeks</th><td>$100 / $120 / $140</td><td>$130 / $145 / $165</td></tr>
+          <tr><th scope="row">Every 2 months</th><td>$110 / $130 / $150</td><td>$140 / $155 / $175</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="pq-small">Maintenance: hand wash, wheels and tires, glass, interior vacuum, dash, console and door jamb wipe-down. Maintenance Plus adds a mat and seat spot clean, leather wipe and condition, and a spray sealant top-up. <a href="car-detailing-maintenance-plan.html">How the plan works</a>.</p>
   </div>
 </section>
 
-<!-- COMPARE -->
-<section class="pq-compare" id="compare">
-  <div class="section-inner">
-    <div class="section-label">Side by Side</div>
-    <h2>Compare Packages</h2>
-    <p class="section-sub">Every package builds on the one before it, so you never lose anything by going up a level.</p>
-    <div class="pq-table-wrap"><table class="pq-table" id="cmpTable"></table></div>
-  </div>
-</section>
-
-<!-- REVIEWS -->
 <section>
   <div class="section-inner">
     <div class="section-label">Real Customers</div>
@@ -399,19 +287,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- FAQ -->
-<section style="background:var(--surface);border-top:1px solid var(--border)">
+<section class="pq-faqsec">
   <div class="section-inner">
     <div class="section-label">Good to Know</div>
     <h2>Pricing Questions</h2>
-    <div class="pq-faq" style="margin-top: 2rem">
+    <div class="pq-faq">
       <details><summary>Is this my final price?</summary><p>It's a close estimate based on your vehicle's size and condition. We confirm your exact price before any work starts, after a quick look at the vehicle or a few photos. You'll never get a surprise charge at the end.</p></details>
-      <details><summary>Why is it a range and not one price?</summary><p>A compact sedan takes less time and product than a three-row SUV or a full-size truck. Pick your vehicle size above and you'll see the price for your vehicle.</p></details>
+      <details><summary>Why is it a range and not one price?</summary><p>A compact sedan takes less time and product than a three-row SUV or a full-size truck. Answer the questions above and you'll see the price for your vehicle.</p></details>
       <details><summary>Do I need to provide water or power?</summary><p>No. Our setup is fully self-contained. We bring the water, power and products, so all we need is a spot to park next to your vehicle.</p></details>
-      <details><summary>How does the maintenance plan work?</summary><p>Your first detail is at regular price so we can bring the vehicle up to standard. After that, every visit on your schedule is discounted (up to 40% off weekly). There's no contract and no sign-up fee. A deposit secures each appointment, and every interval has a 7-day grace window.</p></details>
+      <details><summary>How does the maintenance plan work?</summary><p>Your first visit is a full detail at the regular price, to bring the vehicle up to standard. After that, each visit on your schedule is a lighter maintenance visit, from $85. Pick Maintenance or Maintenance Plus. There's no contract and no sign-up fee. A deposit holds each appointment, and every interval has a 7-day grace window.</p></details>
       <details><summary>What areas do you serve?</summary><p>All of Cumberland County and nearby towns within about an hour of Vineland, including Bridgeton, Millville, Glassboro, Woodbury, Pittsgrove, Buena, Hammonton, Elmer and Ocean City.</p></details>
     </div>
   </div>
 </section>
+
+</main>
 
 <!-- FOOTER -->
 <footer>
@@ -456,310 +346,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </footer>
 
-
-<!-- MOBILE STICKY TOTAL -->
-<div class="pq-mbar" id="mbar">
-  <div class="pq-mbar-total"><small id="mbarLbl">Your estimate</small><strong id="mbarNum">$0</strong></div>
-  <a href="tel:+18565380407" class="pq-mbar-call" aria-label="Call SB Autoworks">Call</a>
-  <a href="#summary" class="pq-mbar-go" id="mbarGo">Review</a>
+<!-- MOBILE CALL / TEXT BAR -->
+<div class="m-actionbar" aria-label="Quick contact">
+  <a href="tel:+18565380407" class="m-ab-btn">Call</a>
+  <a href="sms:+18565380407?&amp;body=Hi%20Simon%2C%20I%27d%20like%20to%20book%20a%20detail." class="m-ab-btn">Text</a>
+  <a href="#quote" class="m-ab-btn m-ab-quote">Book a Detail</a>
 </div>
-<div class="pq-toast" id="toast"></div>
 
-<script>
-/* ═══════════════════════════════════════════════════════════
-   PRICE SHEET, edit prices here and the whole page updates.
-   Package prices are [Sedan/Coupe, Midsize SUV/Truck, Large SUV/Truck/Van]
-   ═══════════════════════════════════════════════════════════ */
-const PRICES = {
-  vehicles: [
-    { id: 'car',   name: 'Sedan / Coupe',      sub: 'Cars, hatchbacks, small crossovers', icon: 'car' },
-    { id: 'suv',   name: 'Midsize SUV / Truck', sub: '2-row SUVs, midsize pickups',      icon: 'suv' },
-    { id: 'large', name: 'Large SUV / Truck',   sub: '3-row SUVs, full-size trucks, vans', icon: 'truck' }
-  ],
-  conditions: [
-    { id: 'light', name: 'Pretty Clean' },
-    { id: 'avg',   name: 'Average' },
-    { id: 'heavy', name: 'Needs Some Love' }
-  ],
-  packages: [
-    { id: 'refresh', name: 'Refresh', tag: 'The quick reset. Clean inside and out.', price: [115, 135, 160], time: '~2 hrs', link: 'refresh-detail.html',
-      incl: ['Exterior hand wash & dry', 'Wheels, tires & tire shine', 'Exterior glass', 'Interior vacuum', 'Dash & console wipe-down', 'Door jambs'] },
-    { id: 'signature', name: 'Signature', tag: 'Our most booked. Deep clean plus protection.', price: [165, 180, 195], time: '~3 hrs', badge: 'Most Popular', link: 'signature-detail.html',
-      incl: ['Everything in Refresh', 'Seat & mat shampoo', 'Leather clean & condition', 'Trim conditioner', 'Spray wax & paint sealant'] },
-    { id: 'elite', name: 'Elite', tag: 'The full transformation, top to bottom.', price: [265, 280, 295], time: '~4–5 hrs', link: 'elite-detail.html',
-      incl: ['Everything in Signature', 'Carpet & headliner steam clean', 'Clay bar treatment', 'Iron decontamination', 'Cabin odor treatment'] }
-  ],
-  specials: [
-    { id: 'correction', name: 'Paint Correction', sub: 'Remove swirls & scratches, restore gloss', from: 320, link: 'paint-correction.html' },
-    { id: 'ceramic',    name: 'Ceramic Pro',      sub: 'Years of protection, maintenance plan included', from: 1150, link: 'ceramic-coating.html' },
-    { id: 'disaster',   name: 'Disaster Detail',  sub: 'Heavy pet hair, stains, odors & debris', from: null, link: 'disaster-detail.html' }
-  ],
-  addons: [
-    { id: 'pet',       name: 'Pet Hair Removal',      sub: 'Embedded fur out of carpets & seats', from: 25, inc: ['disaster'] },
-    { id: 'odor',      name: 'Odor Elimination',      sub: 'Smoke, food & mildew smells',         from: 25, inc: ['elite', 'disaster'] },
-    { id: 'ceramicspray', name: 'Ceramic Spray Coating', sub: 'Extra gloss & water beading, 4–6 weeks', from: 25, inc: ['ceramic'] },
-    { id: 'tar',       name: 'Tar & Sap Removal',     sub: 'Safely lifts sap, tar & bugs',        from: 35, inc: [] },
-    { id: 'water',     name: 'Water Spot Treatment',  sub: 'Hard-water spots off paint & glass',  from: 45, inc: [] },
-    { id: 'engine',    name: 'Engine Bay Detail',     sub: 'Degrease, clean & dress',             from: 55, inc: [] },
-    { id: 'headlight', name: 'Headlight Restoration', sub: 'Clear lenses + 1-year fade warranty', from: 60, inc: [] },
-    { id: 'seats',     name: 'Seat Wash & Shampoo',   sub: 'Deep extraction on cloth seats',      from: 65, inc: ['signature', 'elite', 'ceramic', 'disaster'] }
-  ],
-  // Maintenance plan: discount off the package price per visit
-  plans: [
-    { id: 'once', name: 'One-Time', off: 0,  perYear: 1 },
-    { id: '1w',   name: 'Weekly',   off: 40, perYear: 52 },
-    { id: '2w',   name: 'Every 2 Wks', off: 35, perYear: 26 },
-    { id: '3w',   name: 'Every 3 Wks', off: 30, perYear: 17 },
-    { id: '4w',   name: 'Monthly',  off: 25, perYear: 12 },
-    { id: '6w',   name: 'Every 6 Wks', off: 20, perYear: 9 },
-    { id: '8w',   name: 'Every 8 Wks', off: 15, perYear: 6 }
-  ],
-  planFloor: 85  // no plan visit priced under this
-};
-
-const ICONS = {
-  car:   '<svg viewBox="0 0 64 28"><path d="M4 21h3m10 0h30m10 0h3V16c0-2-1.5-3.2-3.5-3.6L47 11 39 4.5C38 3.7 36.8 3 35 3H21c-1.6 0-2.8.6-3.8 1.7L11 11l-4.5 1.2C5 12.6 4 13.7 4 15.2V21z"/><circle cx="12" cy="21" r="4"/><circle cx="52" cy="21" r="4"/><path d="M19 11h29"/></svg>',
-  suv:   '<svg viewBox="0 0 64 28"><path d="M4 22h3m10 0h30m10 0h3v-7.5c0-1.8-1.3-3-3-3.3L52 10l-5.5-6.5c-.7-.8-1.7-1.5-3-1.5H16c-1.5 0-2.6.7-3.3 1.8L8.5 10.5 6 11.3C4.8 11.7 4 12.8 4 14v8z"/><circle cx="12" cy="22" r="4"/><circle cx="52" cy="22" r="4"/><path d="M10 10.5h42M30 2v8.5"/></svg>',
-  truck: '<svg viewBox="0 0 64 28"><path d="M2 22h4m10 0h32m10 0h4v-9H36V3H21c-1.4 0-2.5.6-3.2 1.7L12.5 12 5 13.2C3.3 13.5 2 14.8 2 16.5V22z"/><circle cx="11" cy="22" r="4"/><circle cx="53" cy="22" r="4"/><path d="M36 13V8M13 12h23"/></svg>'
-};
-const TICK = '<span class="pq-tick"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg></span>';
-
-/* ───────── state ───────── */
-const state = { veh: 'car', cond: 'avg', pkg: 'signature', addons: new Set(), plan: 'once' };
-const sizeIdx = () => PRICES.vehicles.findIndex(v => v.id === state.veh);
-const allPkgs = () => PRICES.packages.concat(PRICES.specials);
-const getPkg = id => allPkgs().find(p => p.id === id);
-const isStandard = id => PRICES.packages.some(p => p.id === id);
-const $ = id => document.getElementById(id);
-const money = n => '$' + Math.round(n).toLocaleString();
-
-// Read a prebuilt quote from the link (e.g. /pricing?v=suv&p=elite&a=pet,headlight&f=4w)
-(function readURL() {
-  const q = new URLSearchParams(location.search);
-  if (PRICES.vehicles.some(v => v.id === q.get('v'))) state.veh = q.get('v');
-  if (PRICES.conditions.some(c => c.id === q.get('c'))) state.cond = q.get('c');
-  if (getPkg(q.get('p'))) state.pkg = q.get('p');
-  (q.get('a') || '').split(',').forEach(a => { if (PRICES.addons.some(x => x.id === a)) state.addons.add(a); });
-  if (PRICES.plans.some(p => p.id === q.get('f'))) state.plan = q.get('f');
-})();
-
-/* ───────── render options ───────── */
-function renderVehicles() {
-  $('vehOpts').innerHTML = PRICES.vehicles.map(v => `
-    <button type="button" class="pq-opt" role="radio" data-veh="${v.id}" aria-checked="${state.veh === v.id}">
-      ${TICK}<div class="pq-veh-icon">${ICONS[v.icon]}</div>
-      <div><div class="pq-opt-name">${v.name}</div><div class="pq-opt-sub">${v.sub}</div></div>
-    </button>`).join('');
-  $('condOpts').innerHTML = PRICES.conditions.map(c =>
-    `<button type="button" role="radio" data-cond="${c.id}" aria-checked="${state.cond === c.id}">${c.name}</button>`).join('');
-}
-function renderPackages() {
-  const i = sizeIdx();
-  $('pkgOpts').innerHTML = PRICES.packages.map(p => `
-    <button type="button" class="pq-opt pq-pkg" role="radio" data-pkg="${p.id}" aria-checked="${state.pkg === p.id}">
-      ${p.badge ? `<span class="pq-badge">${p.badge}</span>` : ''}${TICK}
-      <div class="pq-pkg-name">${p.name}</div>
-      <div class="pq-pkg-tag">${p.tag}</div>
-      <div class="pq-pkg-price">${money(p.price[i])}</div>
-      <ul class="pq-incl">${p.incl.map(x => `<li class="${x.startsWith('Everything') ? 'pq-inh' : ''}">${x}</li>`).join('')}</ul>
-    </button>`).join('');
-  $('specialOpts').innerHTML = PRICES.specials.map(s => `
-    <button type="button" class="pq-opt pq-special" role="radio" data-pkg="${s.id}" aria-checked="${state.pkg === s.id}">
-      ${TICK}<div class="pq-opt-name">${s.name}</div>
-      <div class="pq-opt-sub">${s.sub}</div>
-      <div class="pq-opt-price">${s.from ? 'From ' + money(s.from) : 'Custom quote'}</div>
-    </button>`).join('');
-}
-function renderAddons() {
-  $('addonOpts').innerHTML = PRICES.addons.map(a => {
-    const included = a.inc.includes(state.pkg);
-    if (included) state.addons.delete(a.id);
-    return `<button type="button" class="pq-opt pq-addon" data-addon="${a.id}" aria-pressed="${state.addons.has(a.id)}" ${included ? 'aria-disabled="true"' : ''}>
-      ${TICK}<div class="pq-addon-body"><div class="pq-opt-name" style="font-size: 1rem">${a.name}</div><div class="pq-opt-sub">${a.sub}</div></div>
-      <div class="pq-addon-price">${included ? 'Included' : '+' + money(a.from)}</div>
-    </button>`;
-  }).join('');
-}
-function renderPlans() {
-  const wrap = $('freqWrap');
-  if (!isStandard(state.pkg)) {
-    state.plan = 'once';
-    wrap.innerHTML = `<div class="pq-freq-off">Maintenance plans are available on the Refresh, Signature and Elite details. ${state.pkg === 'ceramic' ? 'Ceramic Pro already comes with a maintenance plan included.' : 'Ask us about keeping it protected after your service.'}</div>`;
-    $('perks').style.display = 'none';
-    return;
-  }
-  $('perks').style.display = '';
-  wrap.innerHTML = '<div class="pq-freq" role="radiogroup" aria-label="How often">' + PRICES.plans.map(p => `
-    <button type="button" class="pq-opt ${p.id === 'once' ? 'pq-onetime' : ''}" role="radio" data-plan="${p.id}" aria-checked="${state.plan === p.id}">
-      <div class="pq-opt-name">${p.name}</div><span class="pq-save">${p.off ? 'Save ' + p.off + '%' : 'Regular price'}</span>
-    </button>`).join('') + '</div>';
-}
-function renderCompare() {
-  const rows = [
-    ['Exterior hand wash & dry', 1,1,1], ['Wheels, tires & tire shine', 1,1,1], ['Exterior glass', 1,1,1],
-    ['Interior vacuum', 1,1,1], ['Dash & console wipe-down', 1,1,1], ['Door jambs', 1,1,1],
-    ['Seat & mat shampoo', 0,1,1], ['Leather clean & condition', 0,1,1], ['Trim conditioner', 0,1,1],
-    ['Spray wax & paint sealant', 0,1,1], ['Carpet & headliner steam clean', 0,0,1], ['Clay bar treatment', 0,0,1],
-    ['Iron decontamination', 0,0,1], ['Cabin odor treatment', 0,0,1]
-  ];
-  const P = PRICES.packages;
-  $('cmpTable').innerHTML = `<thead><tr><th scope="col">What's included</th>${P.map((p, k) => `<th scope="col" class="${k === 1 ? 'pq-col-hot' : ''}">${p.name}<span>${money(p.price[0])}–${money(p.price[2])}</span></th>`).join('')}</tr></thead>
-    <tbody>${rows.map(r => `<tr><td>${r[0]}</td>${[1,2,3].map(k => `<td class="${k === 2 ? 'pq-col-hot' : ''}">${r[k] ? '<span class="pq-y" aria-label="Included">✓</span>' : '<span class="pq-n" aria-label="Not included">—</span>'}</td>`).join('')}</tr>`).join('')}
-    <tr><td></td>${P.map((p, k) => `<td class="${k === 1 ? 'pq-col-hot' : ''}"><a href="#build" class="pq-more" data-pick="${p.id}">Build with ${p.name}</a></td>`).join('')}</tr></tbody>`;
-}
-
-/* ───────── math ───────── */
-function quote() {
-  const pkg = getPkg(state.pkg), i = sizeIdx(), plan = PRICES.plans.find(p => p.id === state.plan);
-  const base = isStandard(pkg.id) ? pkg.price[i] : pkg.from;
-  const custom = base == null;
-  const from = !isStandard(pkg.id) || state.addons.size > 0;
-  const addons = PRICES.addons.filter(a => state.addons.has(a.id));
-  const addonSum = addons.reduce((s, a) => s + a.from, 0);
-  const total = custom ? null : base + addonSum;
-  let planVisit = null, yearSave = 0;
-  if (plan.off && isStandard(pkg.id)) {
-    planVisit = Math.max(PRICES.planFloor, Math.round(base * (1 - plan.off / 100)));
-    yearSave = (base - planVisit) * (plan.perYear - 1);
-  }
-  return { pkg, base, custom, from, addons, total, plan, planVisit, yearSave };
-}
-
-function textSummary(q) {
-  const veh = PRICES.vehicles[sizeIdx()].name, cond = PRICES.conditions.find(c => c.id === state.cond).name;
-  const lines = [`Vehicle: ${veh} (${cond})`, `Package: ${q.pkg.name} ${q.custom ? '(custom quote)' : (isStandard(q.pkg.id) ? money(q.base) : 'from ' + money(q.base))}`];
-  if (q.addons.length) lines.push('Add-ons: ' + q.addons.map(a => `${a.name} (from ${money(a.from)})`).join(', '));
-  if (!q.custom) lines.push(`Estimate: ${q.from ? 'from ' : ''}${money(q.total)}`);
-  if (q.planVisit) lines.push(`Plan: ${q.plan.name}, ${money(q.planVisit)}/visit after first detail`);
-  return lines.join('\n');
-}
-function shareURL() {
-  const p = new URLSearchParams({ v: state.veh, c: state.cond, p: state.pkg });
-  if (state.addons.size) p.set('a', [...state.addons].join(','));
-  if (state.plan !== 'once') p.set('f', state.plan);
-  return location.origin + location.pathname + '?' + p.toString();
-}
-
-/* ───────── summary ───────── */
-function renderSummary() {
-  const q = quote(), veh = PRICES.vehicles[sizeIdx()];
-  $('sumVeh').textContent = veh.name;
-  const lines = [];
-  lines.push(`<li><span>${q.pkg.name} ${isStandard(q.pkg.id) ? 'Detail' : ''}</span><span>${q.custom ? 'Custom' : (isStandard(q.pkg.id) ? '' : 'from ') + money(q.base)}</span></li>`);
-  q.addons.forEach(a => lines.push(`<li><span>${a.name}</span><span>+${money(a.from)}</span></li>`));
-  if (!q.addons.length) lines.push('<li class="pq-empty"><span>No extras added</span><span></span></li>');
-  $('sumLines').innerHTML = lines.join('');
-
-  const lbl = q.custom ? 'Priced After Photos' : (q.from ? 'Estimated From' : 'Estimated Total');
-  const num = q.custom ? 'Custom' : money(q.total);
-  $('totalLbl').textContent = lbl;
-  animateNum($('totalNum'), q.custom ? null : q.total);
-  $('mbarLbl').textContent = q.pkg.name + (q.addons.length ? ` + ${q.addons.length} extra${q.addons.length > 1 ? 's' : ''}` : '') + ', ' + veh.name;
-  $('mbarNum').textContent = num;
-
-  $('planBox').innerHTML = q.planVisit
-    ? `<div class="pq-plan-box">First detail ${money(q.base)} at regular price, then <strong>${money(q.planVisit)} per visit</strong> ${q.plan.name.toLowerCase()}. That's about <strong>${money(q.yearSave)} saved per year</strong> on your ${q.pkg.name} details${q.addons.length ? ', plus a free add-on every visit' : ''}.</div>`
-    : '';
-  $('fine').textContent = q.custom
-    ? 'Every disaster job is different. Send your request with a few photos by text and we\'ll give you an exact price.'
-    : q.from
-      ? 'Add-ons and specialty services are listed at their starting price. Your exact price is confirmed before we start, never after.'
-      : 'Estimate based on vehicle size and condition. Your final price is confirmed before we start, never after.';
-
-  const body = `Hi SB Autoworks! I'd like a quote:\n${textSummary(q)}\n${shareURL()}`;
-  $('smsBtn').href = 'sms:+18565380407' + (/iPhone|iPad|Mac/.test(navigator.userAgent) ? '&' : '?') + 'body=' + encodeURIComponent(body);
-  $('fSummary').value = textSummary(q);
-  $('fLink').value = shareURL();
-  $('fSubject').value = `Booking request: ${q.pkg.name}, ${veh.name}${q.custom ? '' : ' (' + (q.from ? 'from ' : '') + money(q.total) + ')'}`;
-  history.replaceState(null, '', '?' + shareURL().split('?')[1]);
-}
-
-let shown = null, raf;
-function animateNum(el, target) {
-  cancelAnimationFrame(raf);
-  if (target == null) { el.textContent = 'Custom'; shown = null; return; }
-  const prefix = '';
-  if (shown == null || matchMedia('(prefers-reduced-motion: reduce)').matches) { shown = target; el.textContent = money(target); return; }
-  const start = shown, t0 = performance.now(), dur = 380;
-  const step = t => {
-    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-    shown = start + (target - start) * e;
-    el.textContent = prefix + money(shown);
-    if (k < 1) raf = requestAnimationFrame(step); else shown = target;
-  };
-  raf = requestAnimationFrame(step);
-}
-
-function condNote() {
-  const notes = { light: 'Nice. Kept-up vehicles usually land at the lower end of the estimate.', avg: '', heavy: state.pkg === 'disaster' ? '' : 'Heavy pet hair, stains or odors? Extra time may apply, or check out the Disaster Detail below.' };
-  $('condNote').textContent = notes[state.cond];
-}
-
-function renderAll() { renderVehicles(); renderPackages(); renderAddons(); renderPlans(); condNote(); renderSummary(); }
-
-/* ───────── events ───────── */
-const track = (name, params) => { window.dataLayer = window.dataLayer || []; window.dataLayer.push(Object.assign({ event: name, page_location: location.href }, params || {})); };
-
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-veh],[data-cond],[data-pkg],[data-addon],[data-plan],[data-pick]');
-  if (!b) return;
-  if (b.dataset.veh) { state.veh = b.dataset.veh; renderAll(); }
-  else if (b.dataset.cond) { state.cond = b.dataset.cond; renderVehicles(); condNote(); renderSummary(); }
-  else if (b.dataset.pkg) { state.pkg = b.dataset.pkg; renderPackages(); renderAddons(); renderPlans(); condNote(); renderSummary(); }
-  else if (b.dataset.addon) {
-    if (b.getAttribute('aria-disabled') === 'true') return;
-    state.addons.has(b.dataset.addon) ? state.addons.delete(b.dataset.addon) : state.addons.add(b.dataset.addon);
-    b.setAttribute('aria-pressed', state.addons.has(b.dataset.addon)); renderSummary();
-  }
-  else if (b.dataset.plan) { state.plan = b.dataset.plan; renderPlans(); renderSummary(); }
-  else if (b.dataset.pick) { state.pkg = b.dataset.pick; renderAll(); }
-});
-
-function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
-
-$('shareBtn').addEventListener('click', async () => {
-  const url = shareURL(); track('quote_share');
-  if (navigator.share && /Mobi|Android|iPhone/.test(navigator.userAgent)) {
-    try { await navigator.share({ title: 'My SB Autoworks Quote', text: textSummary(quote()), url }); return; } catch (e) { if (e.name === 'AbortError') return; }
-  }
-  try { await navigator.clipboard.writeText(url); toast('Quote link copied'); }
-  catch { prompt('Copy your quote link:', url); }
-});
-$('smsBtn').addEventListener('click', () => track('text_message', { link_location: 'pricing_quote' }));
-
-$('reqBtn').addEventListener('click', () => {
-  const f = $('pqForm'); f.classList.toggle('open'); $('reqBtn').setAttribute('aria-expanded', f.classList.contains('open'));
-  if (f.classList.contains('open')) { track('quote_builder_open'); setTimeout(() => $('fName').focus({ preventScroll: true }), 50); f.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
-});
-$('mbarGo').addEventListener('click', e => {
-  e.preventDefault(); $('summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  $('pqForm').classList.add('open'); $('reqBtn').setAttribute('aria-expanded', 'true');
-});
-
-$('pqForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = e.target, st = $('fStatus'), btn = $('fSubmit');
-  const missing = ['fName', 'fPhone', 'fVehicle', 'fTown'].filter(id => !$(id).value.trim());
-  if (missing.length) { st.className = 'pq-status err'; st.textContent = 'Please fill in your name, phone, vehicle and town.'; $(missing[0]).focus(); return; }
-  renderSummary();
-  const gift = $('fGift').value.trim();
-  if (gift) $('fSubject').value += `, gift certificate ${gift.toUpperCase()}`;
-  btn.disabled = true; btn.textContent = 'Sending...'; st.className = 'pq-status'; st.textContent = '';
-  try {
-    const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
-    if (!r.ok) throw new Error();
-    track('generate_lead', { form_source: 'pricing_quote_builder', value: quote().total || 0, currency: 'USD' });
-    st.className = 'pq-status ok'; st.textContent = 'Got it! Simon will reach out shortly to lock in your day.';
-    f.reset(); btn.textContent = 'Sent ✓';
-  } catch {
-    st.className = 'pq-status err'; st.innerHTML = 'Something went wrong. Please call or text <a href="tel:+18565380407" style="color:inherit">(856) 538-0407</a>.';
-    btn.disabled = false; btn.textContent = 'Send Booking Request';
-  }
-});
-
-renderCompare();
-renderAll();
-</script>
+<script src="estimator.js" defer></script>
 <script src="main.js" defer></script>
 </body>
 </html>
