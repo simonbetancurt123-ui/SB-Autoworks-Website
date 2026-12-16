@@ -139,49 +139,6 @@ const hamburger = document.getElementById('hamburger');
     });
   }
 
-  // CALCULATOR
-  const MIN_VISIT_PRICE = 85; // hard floor — no plan visit is ever quoted below this
-  let selectedWeeks = 4;
-  let selectedDisc = 0.25;
-
-  function fmt(n) { return '$' + Math.round(n).toLocaleString(); }
-
-  function updateCalc() {
-    const base = parseFloat(document.getElementById('calcPackage').value);
-    const weeksPerYear = 52;
-    const visits = Math.round(weeksPerYear / selectedWeeks);
-    let memberPrice = base * (1 - selectedDisc);
-    if (memberPrice < MIN_VISIT_PRICE) memberPrice = MIN_VISIT_PRICE; // floor protects margin on the smallest package
-    const effectiveDisc = 1 - (memberPrice / base);
-    const fullYear = base * visits;
-    const memberYear = memberPrice * visits;
-    const savings = fullYear - memberYear;
-    const discPct = Math.round(effectiveDisc * 100);
-
-    document.getElementById('rFullVisit').textContent = fmt(base);
-    document.getElementById('rMemberVisit').textContent = fmt(memberPrice);
-    document.getElementById('rVisits').textContent = visits + 'x';
-    document.getElementById('rFullYear').textContent = fmt(fullYear);
-    document.getElementById('rMemberYear').textContent = fmt(memberYear);
-    document.getElementById('rSavings').textContent = fmt(savings);
-    document.getElementById('rDiscTag').textContent = discPct + '% Member Discount';
-  }
-
-  document.querySelectorAll('.freq-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.freq-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      selectedWeeks = parseInt(btn.dataset.weeks);
-      selectedDisc = parseFloat(btn.dataset.disc);
-      updateCalc();
-    });
-  });
-
-  if (document.getElementById('calcPackage')) {
-    document.getElementById('calcPackage').addEventListener('change', updateCalc);
-    updateCalc();
-  }
-
   // On phones, hide the bottom bar while the hero's matching Call / Text / Book row is visible.
   (function () {
     const row = document.querySelector('.hero-m-actions');

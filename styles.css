@@ -279,78 +279,34 @@
   .maint-banner-close { background: none; border: none; color: var(--muted); font-size: 1rem; cursor: pointer; padding: 0 .25rem; flex-shrink: 0; line-height: 1; }
   .maint-banner-close:hover { color: var(--white); }
 
+  .quote-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: -2rem 0 3rem; }
+  .quote-cta span { color: var(--muted); font-size: .875rem; }
+  .quote-note { margin-top: 1.5rem; font-size: .875rem; color: var(--muted); }
+  .quote-note a { color: var(--gold); text-underline-offset: 4px; }
+
   /* MAINTENANCE PLAN SECTION */
   #maintenance { background: var(--surface); border-top: 1px solid var(--border); }
-  .maint-hero { text-align: center; margin-bottom: 4rem; }
-  .maint-hero h2 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
-  .maint-hero .maint-badge { display: inline-block; font-family: var(--font-display); font-size: .875rem; font-weight: 700; background: rgba(255,189,89,0.15); color: var(--gold); padding: .25rem 1rem; margin-bottom: 1.5rem; border: 1px solid rgba(255,189,89,0.3); }
-  .maint-hero .maint-sub { font-size: 1rem; color: var(--muted); max-width: 560px; margin: .75rem auto 0; }
-
-  /* HOW IT WORKS */
-  .how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 4rem; }
-  .how-step { background: var(--surface2); padding: 2rem 1.5rem; position: relative; }
-  .how-step-num { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: .5rem; }
-  .how-step-icon { font-size: 1.5rem; margin-bottom: .75rem; display: block; }
-  .how-step h4, .how-step h3 { font-family: var(--font-display); font-weight: 700; font-size: 1rem; margin-bottom: .5rem; color: var(--white); }
-  .how-step p { font-size: .875rem; color: var(--muted); line-height: 1.6; }
-
-  /* DISCOUNT TABLE */
-  .discount-table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); margin-bottom: 4rem; }
-  .discount-table th { font-family: var(--font-display); font-size: .875rem; font-weight: 700; color: var(--gold); padding: 1rem 1.5rem; background: var(--surface2); border-bottom: 1px solid var(--border); text-align: left; }
-  .discount-table td { font-size: .875rem; padding: .75rem 1.5rem; border-bottom: 1px solid var(--border); color: var(--muted); }
-  .discount-table tr:last-child td { border-bottom: none; }
-  .discount-table tr:hover td { background: var(--surface2); color: var(--white); }
-  .discount-table .disc-pct { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--gold); }
-  .discount-table .disc-best { background: rgba(255,189,89,0.06); }
-  .disc-crown { font-size: .875rem; margin-left: .25rem; }
-
-  /* CALCULATOR */
-  .calc-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; margin-bottom: 4rem; }
-  .calc-box { background: var(--black); border: 1px solid var(--border); padding: 3rem; position: relative; }
-  .calc-box::before { content: ''; position: absolute; top: 0; left: 0; width: 3rem; height: 3rem; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); }
-  .calc-box h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; margin-bottom: 2rem; }
-  .calc-field { margin-bottom: 1.5rem; }
-  .calc-field label { font-family: var(--font-display); font-size: .875rem; font-weight: 700; color: var(--gold); display: block; margin-bottom: .5rem; }
-  .calc-field select, .calc-field input[type=range] { width: 100%; }
-  .calc-field select { background: var(--surface2); border: 1px solid var(--border); color: var(--white); padding: .75rem 1rem; font-family: var(--font-body); font-size: .875rem; appearance: none; cursor: pointer; }
-  .calc-field select:focus { outline: none; border-color: var(--gold); }
-  .freq-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
-  .freq-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); font-family: var(--font-display); font-size: .875rem; font-weight: 700; padding: .5rem .5rem; cursor: pointer; transition: all .2s; text-align: center; }
-  .freq-btn:hover { border-color: rgba(255,189,89,0.4); color: var(--white); }
-  .freq-btn.active { background: rgba(255,189,89,0.12); border-color: var(--gold); color: var(--gold); }
-  .calc-result { background: var(--surface2); border: 1px solid var(--border); padding: 2rem; margin-top: 2rem; }
-  .calc-result-row { display: flex; justify-content: space-between; align-items: center; padding: .5rem 0; border-bottom: 1px solid var(--border); font-size: .875rem; color: var(--muted); }
-  .calc-result-row:last-of-type { border-bottom: none; }
-  .calc-result-row span:last-child { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--white); }
-  .calc-savings { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0 0; margin-top: .5rem; }
-  .calc-savings-label { font-family: var(--font-display); font-size: .875rem; font-weight: 700; color: var(--gold); }
-  .calc-savings-num { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--gold); line-height: 1; }
-  .calc-disc-tag { display: inline-block; font-family: var(--font-display); font-size: .875rem; font-weight: 700; background: rgba(255,189,89,0.15); color: var(--gold); padding: .25rem .5rem; margin-top: .25rem; border: 1px solid rgba(255,189,89,0.3); }
-
-  /* BENEFITS */
-  .benefits-box { background: var(--black); border: 1px solid var(--border); padding: 3rem; position: relative; }
-  .benefits-box::after { content: ''; position: absolute; bottom: 0; right: 0; width: 3rem; height: 3rem; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); }
-  .benefits-box h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; margin-bottom: 1.5rem; }
-  .benefit-item { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 0; border-bottom: 1px solid var(--border); }
-  .benefit-item:last-child { border-bottom: none; }
-  .benefit-icon { font-size: 1rem; flex-shrink: 0; margin-top: 0; }
-  .benefit-text strong { font-family: var(--font-display); font-size: .875rem; font-weight: 700; color: var(--white); display: block; margin-bottom: .25rem; }
-  .benefit-text span { font-size: .875rem; color: var(--muted); line-height: 1.5; }
-
-  /* JOIN NOW CTA */
-  .join-cta { text-align: center; padding: 4rem 2rem; background: var(--surface-warm); border: 1px solid rgba(255,189,89,0.2); margin-top: 0; position: relative; overflow: hidden; }
-  .join-cta::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(255,189,89,0.06) 0%, transparent 70%); pointer-events: none; }
-  .join-cta h3 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -.01em; margin-bottom: .75rem; position: relative; }
-  .join-cta p { font-size: 1rem; color: var(--muted); max-width: 480px; margin: 0 auto 2rem; position: relative; }
-  .join-now-btn { display: inline-flex; align-items: center; gap: .75rem; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; background: var(--gold); color: var(--black); padding: 1rem 3rem; text-decoration: none; position: relative; transition: background .2s, transform .2s, box-shadow .2s; box-shadow: 0 4px 30px rgba(255,189,89,0.4); }
-  .join-now-btn:hover { background: var(--gold-light); box-shadow: 0 8px 40px rgba(255,189,89,0.5); }
-  .join-note { margin-top: 1rem; font-size: .875rem; color: var(--muted); position: relative; }
+  .plan-wrap { overflow-x: auto; margin-bottom: 3rem; }
+  .plan-table { width: 100%; min-width: 480px; border-collapse: collapse; border: 1px solid var(--border); }
+  .plan-cap { caption-side: bottom; text-align: left; font-size: .875rem; color: var(--muted); padding-top: .75rem; }
+  .plan-table th, .plan-table td { padding: .75rem 1.5rem; border-bottom: 1px solid var(--border); text-align: left; }
+  .plan-table thead th { font: 700 1.25rem var(--font-display); background: var(--black); }
+  .plan-table tbody th { font-weight: 400; }
+  .plan-table td { color: var(--gold); white-space: nowrap; }
+  .plan-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .plan-cols h3 { font: 700 1.5rem var(--font-display); margin-bottom: 1rem; }
+  .plan-cols p, .plan-perks li { color: var(--muted); margin-bottom: .75rem; }
+  .plan-cols strong { color: var(--white); font-weight: 400; }
+  .plan-perks { list-style: none; }
+  .plan-perks li { padding-left: 1.5rem; position: relative; }
+  .plan-perks li::before { content: ''; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; background: var(--gold); }
+  .plan-links { margin-top: 2rem; color: var(--muted); }
+  .plan-links a { color: var(--gold); text-underline-offset: 4px; }
+  @media (max-width: 768px) { .plan-cols { grid-template-columns: 1fr; gap: 2rem; } .plan-table { min-width: 0; font-size: .875rem; } .plan-table th, .plan-table td { padding: .75rem .5rem; white-space: normal; } .plan-table thead th { font-size: 1.0625rem; } }
 
   /* FLOAT MAINTENANCE BTN */
 
   @media (max-width: 768px) {
-    .calc-wrap { grid-template-columns: 1fr; gap: 2rem; }
-    .freq-btns { grid-template-columns: repeat(2, 1fr); }
     .maint-banner { top: 56px; padding: .75rem 1.5rem; }
   }
 
