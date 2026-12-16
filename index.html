@@ -14,14 +14,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script>if(/\/index\.html$/.test(location.pathname))history.replaceState(null,"",location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<title>SB Autoworks | Mobile Car Detailing, South Jersey</title>
-<meta name="description" content="Mobile car detailing in South Jersey, ceramic coatings, paint correction &amp; interior/exterior details at your driveway. 5-star rated. Call (856) 538-0407.">
+<title>Mobile Car Detailing in South Jersey | SB Autoworks</title>
+<meta name="description" content="Mobile car detailing at your driveway in Vineland and South Jersey: ceramic coating, paint correction, full details. 5.0 on Google. (856) 538-0407.">
 <link rel="canonical" href="https://sbautoworks.com/">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sbautoworks.com/">
-<meta property="og:title" content="SB Autoworks | Mobile Car Detailing, South Jersey">
+<meta property="og:title" content="Mobile Car Detailing in South Jersey | SB Autoworks">
 <meta property="og:description" content="Professional mobile detailing, ceramic coatings & paint correction delivered to your driveway. Serving Vineland, Bridgeton, Millville & surrounding South Jersey areas. 5-Star rated.">
 <meta property="og:image" content="https://sbautoworks.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SB Autoworks | Mobile Car Detailing, South Jersey">
+<meta name="twitter:title" content="Mobile Car Detailing in South Jersey | SB Autoworks">
 <meta name="twitter:description" content="Professional mobile detailing, ceramic coatings & paint correction delivered to your driveway. Serving South Jersey. 5-Star rated.">
 <meta name="twitter:image" content="https://sbautoworks.com/og-image.jpg">
 
@@ -613,12 +613,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="maint-banner hol-only xmas-banner" id="maintBanner">
   <p class="xmas-msg"><span class="xmas-title">Merry Christmas</span><span class="xmas-sub">Gift certificates with a free $25 bonus through Dec 24</span></p>
   <a href="/gift" class="maint-banner-btn">Shop Gifts</a>
-  <button class="maint-banner-close" onclick="document.getElementById('maintBanner').style.display='none'" aria-label="Close">✕</button>
+  <button type="button" class="maint-banner-close" data-close="maintBanner" aria-label="Close banner">✕</button>
 </div>
 
 <!-- NAV -->
 <nav>
-  <a href="#" class="nav-logo"><img src="Images/logo-96.webp" width="174" height="96" alt="SB Autoworks" class="nav-logo-img">SB <span>AUTOWORKS</span></a>
+  <a href="#" class="nav-logo"><img src="Images/logo-96.webp" width="174" height="96" alt="" class="nav-logo-img">SB <span>AUTOWORKS</span></a>
   <ul class="nav-links" id="navLinks">
     <li><a href="/#services">Services</a></li>
     <li><a href="/pricing">Pricing</a></li>
@@ -628,9 +628,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <li><a href="/#book" class="mobile-only-cta">Book a Detail</a></li>
   </ul>
   <a href="/#book" class="nav-cta">Book a Detail</a>
-  <div class="hamburger" id="hamburger" aria-label="Open menu">
-    <span></span><span></span><span></span>
-  </div>
+  <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
 </nav>
 
 <!-- HERO (v2) -->
@@ -748,7 +746,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="section-inner">
         <h2>Service Packages</h2>
     <p class="section-sub">Choose the package that fits your vehicle. Every service is performed at your location. No drop-off, no waiting.</p>
-    <p style="margin:-2.25rem 0 2.5rem;"><a href="/pricing" class="btn-secondary">See Exact Prices &amp; Build Your Quote</a></p>
+    <p style="margin: -2rem 0 3rem;"><a href="/pricing" class="btn-secondary">See Exact Prices &amp; Build Your Quote</a></p>
 
     <div class="tiers-wrap">
 
@@ -816,7 +814,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="tier-card">
         <div class="tier-name">Paint Correction</div>
         <div class="tier-tagline">Restore your paint's true depth: swirls, scratches, and oxidation removed.</div>
-        <div class="tier-price">Starting at $320, <a href="#book" style="color:var(--gold);">Contact for quote</a></div>
+        <div class="tier-price">Starting at $320, <a class="t-gold" href="#book">Contact for quote</a></div>
         <hr class="tier-divider">
         <details class="tier-details">
           <summary class="tier-summary">What's Included</summary>
@@ -834,7 +832,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </ul>
         </details>
         <p class="tier-note">Best for: vehicles with swirl marks, water spots, light scratches, or faded paint. 1 or 2-step chosen based on your paint's needs.</p>
-        <p style="margin-top:.75rem;"><a href="paint-correction.html" style="color:var(--gold);font-size:.85rem;">Learn more about Paint Correction</a></p>
+        <p class="mt-075"><a class="t-small-gold" href="paint-correction.html">Learn more about Paint Correction</a></p>
       </div>
 
       <!-- TIER 5: CERAMIC PRO -->
@@ -859,14 +857,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </ul>
         </details>
         <p class="tier-note">Best for: new vehicles, collectors, long-term paint preservation</p>
-        <p style="margin-top:.75rem;"><a href="ceramic-coating.html" style="color:var(--gold);font-size:.85rem;">Learn more about Ceramic Pro</a></p>
+        <p class="mt-075"><a class="t-small-gold" href="ceramic-coating.html">Learn more about Ceramic Pro</a></p>
       </div>
 
       <!-- TIER 5: DISASTER DETAIL -->
       <div class="tier-card" style="border-color:rgba(180,50,50,0.35);">
-        <div class="tier-name" style="color:#e06060;">Disaster Detail</div>
+        <div class="tier-name t-error">Disaster Detail</div>
         <div class="tier-tagline">No judgment. No limits. We've seen worse, and we fixed it.</div>
-        <div class="tier-price" style="color:#e06060;">Personalized quote only, <a href="#book" style="color:#e06060;">Contact us for pricing</a></div>
+        <div class="tier-price t-error">Personalized quote only, <a class="t-error" href="#book">Contact us for pricing</a></div>
         <hr class="tier-divider">
         <details class="tier-details">
           <summary class="tier-summary">What's Included</summary>
@@ -884,56 +882,56 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     </div>
 
-   <div style="margin-bottom:1.5rem;">
+   <div style="margin-bottom: 1.5rem;">
     <details class="addons-collapse">
       <summary class="addons-toggle">
         <span>View All 8 Add-On Services & Pricing</span>
       </summary>
       <div class="addons-grid">
       <div class="addon-item">
-        <h3><a href="pet-hair-removal.html" style="color:inherit;text-decoration:none;">Pet Hair Removal</a></h3>
-        <p style="color:var(--gold);font-family:var(--font-display);font-size:.85rem;font-weight: 700;letter-spacing:.04em;margin-bottom:.4rem;">Starting at $25</p>
+        <h3><a class="link-plain" href="pet-hair-removal.html">Pet Hair Removal</a></h3>
+        <p class="mini-head">Starting at $25</p>
         <p>Deep extraction from seats, carpet & all interior surfaces using professional-grade tools.</p>
       </div>
       <div class="addon-item">
-        <h3><a href="headlight-restoration.html" style="color:inherit;text-decoration:none;">Headlight Restoration</a></h3>
-        <p style="color:var(--gold);font-family:var(--font-display);font-size:.85rem;font-weight: 700;letter-spacing:.04em;margin-bottom:.4rem;">Starting at $60</p>
+        <h3><a class="link-plain" href="headlight-restoration.html">Headlight Restoration</a></h3>
+        <p class="mini-head">Starting at $60</p>
         <p>Multi-stage wet sanding and polishing to eliminate yellowing and haze. Includes a <strong>1-year warranty</strong>. If they fade again within 12 months, we restore them free of charge.</p>
       </div>
       <div class="addon-item">
-        <h3><a href="odor-removal.html" style="color:inherit;text-decoration:none;">Odor Elimination</a></h3>
-        <p style="color:var(--gold);font-family:var(--font-display);font-size:.85rem;font-weight: 700;letter-spacing:.04em;margin-bottom:.4rem;">Starting at $25</p>
+        <h3><a class="link-plain" href="odor-removal.html">Odor Elimination</a></h3>
+        <p class="mini-head">Starting at $25</p>
         <p>Targeted enzyme-based treatment to neutralize odors at the source, not just mask them.</p>
       </div>
       <div class="addon-item">
         <h3>Tar & Sap Removal</h3>
-        <p style="color:var(--gold);font-family:var(--font-display);font-size:.85rem;font-weight: 700;letter-spacing:.04em;margin-bottom:.4rem;">Starting at $35</p>
+        <p class="mini-head">Starting at $35</p>
         <p>Professional solvent treatment safely dissolves bonded tar, tree sap, and road contaminants without damaging your clear coat.</p>
       </div>
       <div class="addon-item">
         <h3>Water Spot Treatment</h3>
-        <p style="color:var(--gold);font-family:var(--font-display);font-size:.85rem;font-weight: 700;letter-spacing:.04em;margin-bottom:.4rem;">Starting at $45</p>
+        <p class="mini-head">Starting at $45</p>
         <p>Specialized mineral deposit removal from paint and glass surfaces, restoring clarity and a clean finish.</p>
       </div>
       <div class="addon-item">
-        <h3><a href="engine-bay-detailing.html" style="color:inherit;text-decoration:none;">Engine Bay Detail</a></h3>
-        <p style="color:var(--gold);font-family:var(--font-display);font-size:.85rem;font-weight: 700;letter-spacing:.04em;margin-bottom:.4rem;">Starting at $55</p>
+        <h3><a class="link-plain" href="engine-bay-detailing.html">Engine Bay Detail</a></h3>
+        <p class="mini-head">Starting at $55</p>
         <p>Thorough degreasing, agitation, and rinse of the engine bay followed by a protective dressing on plastics and rubber components.</p>
       </div>
       <div class="addon-item">
         <h3>Ceramic Spray Coating</h3>
-        <p style="color:var(--gold);font-family:var(--font-display);font-size:.85rem;font-weight: 700;letter-spacing:.04em;margin-bottom:.4rem;">Starting at $25</p>
+        <p class="mini-head">Starting at $25</p>
         <p>A professional-grade ceramic spray applied after a wash to enhance gloss and provide hydrophobic paint protection. Lasts 4–6 weeks.</p>
       </div>
       <div class="addon-item">
         <h3>Seat Wash & Shampoo</h3>
-        <p style="color:var(--gold);font-family:var(--font-display);font-size:.85rem;font-weight: 700;letter-spacing:.04em;margin-bottom:.4rem;">Starting at $65</p>
+        <p class="mini-head">Starting at $65</p>
         <p>A thorough 3-step process: pre-treatment of stains, hot steam cleaning to lift embedded dirt, and a deep shampoo extraction for a fresh, sanitized finish.</p>
       </div>
       </div>
     </details>
     </div>
-    <p style="margin-top:1.25rem; font-size:.9rem; color:var(--white-muted, rgba(245,245,245,0.75));"><strong style="color:var(--gold);">Want the most accurate quote?</strong> Use our <a href="#book" style="color:var(--gold);text-decoration:underline;text-underline-offset:3px;">quote request form</a>. It gets you a precise price faster than a DM and goes straight to the top of our inbox. You can also reach us by phone, Instagram, or Facebook.</p>
+    <p style="margin-top: 1.5rem; font-size: .875rem; color:var(--white-muted, rgba(245,245,245,0.75));"><strong class="t-gold">Want the most accurate quote?</strong> Use our <a href="#book" style="color:var(--gold);text-decoration:underline;text-underline-offset:3px;">quote request form</a>. It gets you a precise price faster than a DM and goes straight to the top of our inbox. You can also reach us by phone, Instagram, or Facebook.</p>
   </div>
 <section id="area">
   <div class="section-inner">
@@ -942,18 +940,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="area-grid">
       <div>
         <div class="towns-grid">
-          <a class="town-tag" href="mobile-detailing-bridgeton-nj.html" style="text-decoration:none;">Bridgeton</a>
-          <a class="town-tag" href="mobile-detailing-vineland-nj.html" style="text-decoration:none;">Vineland</a>
-          <a class="town-tag" href="mobile-detailing-millville-nj.html" style="text-decoration:none;">Millville</a>
-          <a class="town-tag" href="mobile-detailing-woodbury-nj.html" style="text-decoration:none;">Woodbury</a>
-          <a class="town-tag" href="mobile-detailing-glassboro-nj.html" style="text-decoration:none;">Glassboro</a>
+          <a class="town-tag no-underline" href="mobile-detailing-bridgeton-nj.html">Bridgeton</a>
+          <a class="town-tag no-underline" href="mobile-detailing-vineland-nj.html">Vineland</a>
+          <a class="town-tag no-underline" href="mobile-detailing-millville-nj.html">Millville</a>
+          <a class="town-tag no-underline" href="mobile-detailing-woodbury-nj.html">Woodbury</a>
+          <a class="town-tag no-underline" href="mobile-detailing-glassboro-nj.html">Glassboro</a>
           <div class="town-tag">Deptford</div>
-          <a class="town-tag" href="mobile-detailing-pittsgrove-nj.html" style="text-decoration:none;">Pittsgrove</a>
+          <a class="town-tag no-underline" href="mobile-detailing-pittsgrove-nj.html">Pittsgrove</a>
           <div class="town-tag">Pennsville</div>
-          <a class="town-tag" href="mobile-detailing-ocean-city-nj.html" style="text-decoration:none;">Ocean City</a>
+          <a class="town-tag no-underline" href="mobile-detailing-ocean-city-nj.html">Ocean City</a>
           <div class="town-tag">Elmer</div>
-          <a class="town-tag" href="mobile-detailing-buena-nj.html" style="text-decoration:none;">Buena</a>
-          <a class="town-tag" href="mobile-detailing-hammonton-nj.html" style="text-decoration:none;">Hammonton</a>
+          <a class="town-tag no-underline" href="mobile-detailing-buena-nj.html">Buena</a>
+          <a class="town-tag no-underline" href="mobile-detailing-hammonton-nj.html">Hammonton</a>
           <div class="town-tag">Atlantic City</div>
         </div>
         <p class="area-note">Not seeing your town? Reach out. We may still be able to come to you.</p>
@@ -1085,7 +1083,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
 
-    <p class="area-note" style="margin-bottom:2rem;">To join the plan, your first detail is booked at regular price to bring your vehicle to baseline. Your discounted rate starts on the next visit.</p>
+    <p class="area-note" style="margin-bottom: 2rem;">To join the plan, your first detail is booked at regular price to bring your vehicle to baseline. Your discounted rate starts on the next visit.</p>
 
     <!-- DISCOUNT TABLE -->
     <p class="section-label">Discount structure</p>
@@ -1114,7 +1112,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <td class="disc-pct">30% OFF</td>
         </tr>
         <tr class="disc-best">
-          <td>Every 4 Weeks <span style="font-size:.75rem;color:var(--gold);">(Monthly)</span></td>
+          <td>Every 4 Weeks <span class="t-small-gold">(Monthly)</span></td>
           <td>12x per year</td>
           <td class="disc-pct">25% OFF ⭐</td>
         </tr>
@@ -1139,7 +1137,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h3>See Your Savings</h3>
 
         <div class="calc-field">
-          <label>Your Package</label>
+          <label for="calcPackage">Your Package</label>
           <select id="calcPackage">
             <option value="160">Refresh ($115–$160)</option>
             <option value="195">Signature ($165–$195)</option>
@@ -1150,21 +1148,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="calc-field">
           <label>How Often Would You Book?</label>
           <div class="freq-btns">
-            <button class="freq-btn" data-weeks="1" data-disc="0.40">Weekly<br><span style="font-size:.65rem;color:var(--gold);">40% off</span></button>
-            <button class="freq-btn" data-weeks="2" data-disc="0.35">Every 2 Wks<br><span style="font-size:.65rem;color:var(--gold);">35% off</span></button>
-            <button class="freq-btn" data-weeks="3" data-disc="0.30">Every 3 Wks<br><span style="font-size:.65rem;color:var(--gold);">30% off</span></button>
-            <button class="freq-btn active" data-weeks="4" data-disc="0.25">Monthly<br><span style="font-size:.65rem;color:var(--gold);">25% off</span></button>
-            <button class="freq-btn" data-weeks="6" data-disc="0.20">Every 6 Wks<br><span style="font-size:.65rem;color:var(--gold);">20% off</span></button>
-            <button class="freq-btn" data-weeks="8" data-disc="0.15">Every 8 Wks<br><span style="font-size:.65rem;color:var(--gold);">15% off</span></button>
+            <button class="freq-btn" data-weeks="1" data-disc="0.40">Weekly<br><span class="t-small-gold">40% off</span></button>
+            <button class="freq-btn" data-weeks="2" data-disc="0.35">Every 2 Wks<br><span class="t-small-gold">35% off</span></button>
+            <button class="freq-btn" data-weeks="3" data-disc="0.30">Every 3 Wks<br><span class="t-small-gold">30% off</span></button>
+            <button class="freq-btn active" data-weeks="4" data-disc="0.25">Monthly<br><span class="t-small-gold">25% off</span></button>
+            <button class="freq-btn" data-weeks="6" data-disc="0.20">Every 6 Wks<br><span class="t-small-gold">20% off</span></button>
+            <button class="freq-btn" data-weeks="8" data-disc="0.15">Every 8 Wks<br><span class="t-small-gold">15% off</span></button>
           </div>
         </div>
 
         <div class="calc-result">
           <div class="calc-result-row"><span>Full price per visit</span><span id="rFullVisit">$160</span></div>
-          <div class="calc-result-row"><span>Member price per visit</span><span id="rMemberVisit" style="color:var(--gold);">$120</span></div>
+          <div class="calc-result-row"><span>Member price per visit</span><span class="t-gold" id="rMemberVisit">$120</span></div>
           <div class="calc-result-row"><span>Visits per year</span><span id="rVisits">13</span></div>
           <div class="calc-result-row"><span>Full price per year</span><span id="rFullYear">$2,080</span></div>
-          <div class="calc-result-row"><span>Member price per year</span><span id="rMemberYear" style="color:var(--gold);">$1,560</span></div>
+          <div class="calc-result-row"><span>Member price per year</span><span class="t-gold" id="rMemberYear">$1,560</span></div>
           <div class="calc-savings">
             <div>
               <div class="calc-savings-label">Your Annual Savings</div>
@@ -1520,10 +1518,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
          Ready for Simon's photos. To turn it on:
          1. Save each pair as Images/before-after/<name>-before.webp and <name>-after.webp,
             same angle and same light, landscape (4:3), about 1600 px wide.
-         2. Copy one <figure class="ba-pair"> per car below, fill in the file names, alt text and caption.
+         2. Copy the <figure class="ba-pair"> block below once per car, into the <div class="ba">, fill in the file names, alt text and caption.
          3. Delete the "hidden" attribute on the <div class="ba"> line.
-         The car-name buttons appear by themselves when there is more than one pair. -->
-    <div class="ba" hidden>
+         The car-name buttons appear by themselves when there is more than one pair.
+         Copy this block for each pair:
       <figure class="ba-pair" data-label="Honda Pilot">
         <div class="ba-frame" style="--split:50%">
           <img class="ba-after" src="Images/before-after/example-after.webp" width="1600" height="1200" loading="lazy" alt="After: describe the car and what changed">
@@ -1534,11 +1532,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <figcaption>2019 Honda Pilot, Millville. Elite Detail.</figcaption>
       </figure>
+    -->
+    <div class="ba" hidden>
     </div>
 
     <div class="gallery-grid">
 
-      <div class="gallery-item" onclick="openLightbox(0)">
+      <div class="gallery-item" data-index="0" role="button" tabindex="0" aria-label="View photo full screen">
         <img width="2000" height="1414" src="Images/sizes/Black-Escalade-O-800.webp" srcset="Images/sizes/Black-Escalade-O-480.webp 480w, Images/sizes/Black-Escalade-O-800.webp 800w, Images/sizes/Black-Escalade-O-1280.webp 1280w, Images/sizes/Black-Escalade-O-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 50vw" alt="Black Cadillac Escalade, Exterior Detail" loading="lazy">
         <div class="gallery-overlay">
           <div class="gallery-caption">
@@ -1548,7 +1548,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
 
-      <div class="gallery-item" onclick="openLightbox(1)">
+      <div class="gallery-item" data-index="1" role="button" tabindex="0" aria-label="View photo full screen">
         <img width="2000" height="1414" src="Images/sizes/Blue-Bronco-O-800.webp" srcset="Images/sizes/Blue-Bronco-O-480.webp 480w, Images/sizes/Blue-Bronco-O-800.webp 800w, Images/sizes/Blue-Bronco-O-1280.webp 1280w, Images/sizes/Blue-Bronco-O-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 50vw" alt="Blue Ford Bronco, Exterior Detail" loading="lazy">
         <div class="gallery-overlay">
           <div class="gallery-caption">
@@ -1558,7 +1558,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
 
-      <div class="gallery-item" onclick="openLightbox(2)">
+      <div class="gallery-item" data-index="2" role="button" tabindex="0" aria-label="View photo full screen">
         <img width="2000" height="1414" src="Images/sizes/Green-BMW-I-800.webp" srcset="Images/sizes/Green-BMW-I-480.webp 480w, Images/sizes/Green-BMW-I-800.webp 800w, Images/sizes/Green-BMW-I-1280.webp 1280w, Images/sizes/Green-BMW-I-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 50vw" alt="Green BMW, Interior Detail" loading="lazy">
         <div class="gallery-overlay">
           <div class="gallery-caption">
@@ -1568,7 +1568,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
 
-      <div class="gallery-item" onclick="openLightbox(3)">
+      <div class="gallery-item" data-index="3" role="button" tabindex="0" aria-label="View photo full screen">
         <img width="2000" height="1414" src="Images/sizes/Green-BMW-O-800.webp" srcset="Images/sizes/Green-BMW-O-480.webp 480w, Images/sizes/Green-BMW-O-800.webp 800w, Images/sizes/Green-BMW-O-1280.webp 1280w, Images/sizes/Green-BMW-O-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 50vw" alt="Green BMW, Exterior Detail" loading="lazy">
         <div class="gallery-overlay">
           <div class="gallery-caption">
@@ -1578,7 +1578,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
 
-      <div class="gallery-item" onclick="openLightbox(4)">
+      <div class="gallery-item" data-index="4" role="button" tabindex="0" aria-label="View photo full screen">
         <img width="2000" height="1414" src="Images/sizes/Mache-I-800.webp" srcset="Images/sizes/Mache-I-480.webp 480w, Images/sizes/Mache-I-800.webp 800w, Images/sizes/Mache-I-1280.webp 1280w, Images/sizes/Mache-I-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 50vw" alt="Ford Mustang Mach-E, Interior Detail" loading="lazy">
         <div class="gallery-overlay">
           <div class="gallery-caption">
@@ -1588,7 +1588,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
 
-      <div class="gallery-item" onclick="openLightbox(5)">
+      <div class="gallery-item" data-index="5" role="button" tabindex="0" aria-label="View photo full screen">
         <img width="2000" height="1414" src="Images/sizes/Orange-BMW-I-800.webp" srcset="Images/sizes/Orange-BMW-I-480.webp 480w, Images/sizes/Orange-BMW-I-800.webp 800w, Images/sizes/Orange-BMW-I-1280.webp 1280w, Images/sizes/Orange-BMW-I-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 50vw" alt="Orange BMW, Interior Detail" loading="lazy">
         <div class="gallery-overlay">
           <div class="gallery-caption">
@@ -1598,7 +1598,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
 
-      <div class="gallery-item" onclick="openLightbox(6)">
+      <div class="gallery-item" data-index="6" role="button" tabindex="0" aria-label="View photo full screen">
         <img width="1080" height="1440" src="Images/sizes/Gray-GMC-O-800.webp" srcset="Images/sizes/Gray-GMC-O-480.webp 480w, Images/sizes/Gray-GMC-O-800.webp 800w" sizes="(max-width: 768px) 100vw, 50vw" alt="GMC Sierra AT4X, Exterior Detail" loading="lazy">
         <div class="gallery-overlay">
           <div class="gallery-caption">
@@ -1608,7 +1608,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
 
-      <div class="gallery-item" onclick="openLightbox(7)">
+      <div class="gallery-item" data-index="7" role="button" tabindex="0" aria-label="View photo full screen">
         <img width="1080" height="1440" src="Images/sizes/White-F250-O-800.webp" srcset="Images/sizes/White-F250-O-480.webp 480w, Images/sizes/White-F250-O-800.webp 800w" sizes="(max-width: 768px) 100vw, 50vw" alt="White Ford F-250 Super Duty, Exterior Detail" loading="lazy">
         <div class="gallery-overlay">
           <div class="gallery-caption">
@@ -1618,7 +1618,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
 
-      <div class="gallery-item" onclick="openLightbox(8)">
+      <div class="gallery-item" data-index="8" role="button" tabindex="0" aria-label="View photo full screen">
         <img width="1080" height="1440" src="Images/sizes/Black-Escalade-Gloss-O-800.webp" srcset="Images/sizes/Black-Escalade-Gloss-O-480.webp 480w, Images/sizes/Black-Escalade-Gloss-O-800.webp 800w" sizes="(max-width: 768px) 100vw, 50vw" alt="Gloss black Cadillac Escalade, Exterior Detail" loading="lazy">
         <div class="gallery-overlay">
           <div class="gallery-caption">
@@ -1629,16 +1629,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
     </div>
-    <p class="gallery-note">Follow <a href="https://www.instagram.com/sb_autoworksnj/" target="_blank" style="color:var(--gold);text-decoration:none;">@SB_AutoworksNJ</a> on Instagram for the latest transformations.</p>
+    <p class="gallery-note">Follow <a href="https://www.instagram.com/sb_autoworksnj/" target="_blank" class="text-link">@SB_AutoworksNJ</a> on Instagram for the latest transformations.</p>
   </div>
 </section>
 
 <!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">✕</button>
-  <button class="lightbox-prev" onclick="event.stopPropagation(); shiftLightbox(-1)" aria-label="Previous">‹</button>
-  <button class="lightbox-next" onclick="event.stopPropagation(); shiftLightbox(1)" aria-label="Next">›</button>
-  <div class="lightbox-inner" onclick="event.stopPropagation()">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" class="lightbox-close" aria-label="Close">✕</button>
+  <button type="button" class="lightbox-prev" aria-label="Previous photo">‹</button>
+  <button type="button" class="lightbox-next" aria-label="Next photo">›</button>
+  <div class="lightbox-inner">
     <img class="lightbox-img" id="lightboxImg" src="" alt="">
     <div class="lightbox-info">
       <span class="lightbox-title" id="lightboxTitle"></span>
@@ -1677,7 +1677,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <footer>
   <div class="footer-inner">
     <div class="footer-brand">
-      <img src="Images/logo-96.webp" width="174" height="96" alt="SB Autoworks" class="footer-logo-img">
+      <img src="Images/logo-96.webp" width="174" height="96" alt="" class="footer-logo-img">
       <h3>SB <span>AUTOWORKS</span></h3>
       <p>South Jersey's mobile detailing specialists. Licensed & insured. We bring the shine to your driveway. No drop-off needed.</p>
       <p>Open 7 am to 9 pm, 7 days a week. Closed Christmas and New Year's Day.</p>
