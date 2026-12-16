@@ -48,6 +48,15 @@ Run these on every page before it ships. Failing any one is a **mortal sin**.
 - Centered everything. Real layouts have intent: a left edge, a reading line, asymmetry where it helps.
 - Text overlaid on busy photos without a shade or a clear area.
 - Unequal decoration: one section with a border glow, another with a gradient, another with a pattern.
+- Template chrome that shows up on generated sites whatever the subject (from the frontend-design skill):
+  - one word or phrase in a headline picked out in a different color, italic or bold
+  - a tracked-out ALL-CAPS eyebrow label above every heading
+  - facts joined with middle dots ("Mobile Car Detailing · South Jersey")
+  - an arrow (→) tacked onto button and link text
+  - numbered markers (01, 02, 03) on things that are not a real sequence
+  - every card lifting or glowing on hover, every section fading and sliding in on scroll
+  - identical rounded cards with the same soft shadow, one radius on everything
+  - a near-black background with one bright accent used as a default instead of a choice. Our black and gold come from the logo, so they stay, but they have to be carried by real photos and careful type, not glow and gradients.
 
 ### Banned: copy tells
 
@@ -59,6 +68,8 @@ Run these on every page before it ships. Failing any one is a **mortal sin**.
 - Invented urgency: countdown timers, "only 2 spots left" unless it is literally true that day.
 - Vague numbers ("hundreds of happy customers"). Use the real number or say nothing.
 - Copy that could describe a dentist if you swapped the nouns.
+- Vague errors and apologies ("Oops! Something went wrong"). Say what happened and what to do next.
+- ALL CAPS paragraphs, FAQ questions or button text. Body copy and questions are sentence case; button labels are exactly the ones listed in section 3.
 
 ### Banned: structural and code tells
 
@@ -184,7 +195,7 @@ The target is the calm of an Apple product page applied to a dark, gold-accented
 
 - Content max width **1100 px**, centered, with side padding of 20 px (mobile), 32 px (tablet), 48 px (desktop).
 - 12-column grid on desktop, 4-column on mobile. Things line up to the grid. Text blocks max **65 characters** per line.
-- One idea per section. A section has a label, a headline, at most one short paragraph, then the content.
+- One idea per section. A section has a headline, at most one short paragraph, then the content. Add a small label above the headline only when it tells the reader something the headline doesn't.
 - Vertical rhythm: sections are separated by space, not by borders and color changes. Alternate the background at most between two surfaces (`--black` and `--surface`).
 
 ### 4.2 Spacing scale
@@ -197,15 +208,16 @@ Use only these values (as CSS custom properties): **4, 8, 12, 16, 24, 32, 48, 64
 - Two weights loaded in total: Barlow Condensed **700** for headings, labels and buttons; Barlow **400** for body. Today the site loads seven weights; that is a sin.
 - Self-host the two fonts as WOFF2 with `font-display: swap` and preload the display font. No Google Fonts request.
 - Type scale (mobile → desktop): H1 40 → 72 px, H2 32 → 48 px, H3 20 → 24 px, body 17 px, small 14 px. Nothing smaller than 14 px.
-- Body line-height 1.6, headings 1.0 to 1.1. Uppercase only for display type and labels, never for paragraphs.
-- Tracking: labels +0.2em, headings 0 to -0.01em. Don't invent new letter-spacing values per component.
+- Body line-height 1.6, headings 1.0 to 1.1. Uppercase is allowed for the big condensed H1 and H2 only, because it echoes the logo. Labels, nav links, FAQ questions and body text are sentence case, and buttons use the exact labels in section 3, never in all caps.
+- Tracking: headings 0 to -0.01em, small caps-like labels (if any) +0.05em at most. Don't invent new letter-spacing values per component.
+- A headline is set as one voice. Don't color, bold or italicize one word inside it to make it "pop".
 - One H1 per page. Headings in order, never skipped for looks.
 
 ### 4.4 Color
 
 - Tokens only. Every color in CSS comes from `:root`. A hard-coded hex or rgba outside `:root` is a **major sin**. Today `rgba(201,168,76,…)` (a different gold) is scattered through the CSS; it must become a token derived from `--gold`.
 - Palette: black, two surfaces, white text, muted text, border, gold, gold-light (hover only), plus success and error colors for form messages.
-- Gold is for the primary action and small accents (labels, stars, a single highlighted word). Not for large blocks, not for body text.
+- Gold is for the primary action and a few small accents (review stars, prices, focus rings). Not for words inside headlines, not for large blocks, not for body text.
 - Muted text must still pass AA (4.5:1) on its background. 50% white on near-black is borderline; check it.
 - Seasonal palettes (holiday) may only add one accent and must not touch the CTA color.
 
@@ -228,7 +240,8 @@ Use only these values (as CSS custom properties): **4, 8, 12, 16, 24, 32, 48, 64
 
 ### 4.7 Motion
 
-- Allowed: fades and short slides (150 to 300 ms, ease-out) that explain a change, such as a menu opening or a slide changing.
+- Allowed: fades and short slides (150 to 300 ms, ease-out) that answer something the person did, such as a menu opening, an FAQ expanding or a form confirming.
+- At most one motion moment per page that nobody triggered (the hero photo change). Everything else stays still until touched.
 - Hero slideshow: at most 5 photos, 6 s or slower, a visible pause control, no Ken Burns zoom when reduced motion is on.
 - Not allowed: parallax, scroll-jacking, things flying in on scroll, looping attention animations, snow or confetti that covers content.
 - `prefers-reduced-motion: reduce` turns off all non-essential motion, including autoplay.
@@ -265,7 +278,8 @@ Measured on the home page and one service page, mobile, simulated 4G (Lighthouse
 - **Pages must work without JavaScript.** Content, links, prices and the form (it's a real POST) all work with JS off. JS only enhances.
 - **No inline styles** except CSS custom properties that carry per-image data (like `--pos` focal points). No inline `onclick`; attach listeners in `main.js`.
 - **No dead code.** Remove unused CSS selectors, old hero versions, placeholder logic (e.g. `src === null` gallery slots) and expired seasonal code.
-- **Tokens first.** Colors, spacing, font sizes, radii and durations live in `:root` and are referenced by name.
+- **Tokens first.** Colors, spacing, font sizes, line heights, radii, border widths, shadows and motion durations live in `:root` and are referenced by name. Consistency beats creativity at the component level: reuse a component before inventing a new one.
+- **Every component has every state.** Buttons, links, inputs and toggles define default, hover, focus-visible, active, disabled, loading and error states before they ship.
 - **Name things for what they are**, in plain English (`.booking-form`, not `.bx2`). Comments explain *why*, not *what*.
 - **Shared parts stay identical.** Header, footer, floating contact and schema blocks are copied across 25 pages. Any change to one is made to all in the same PR, checked with a diff. If this keeps causing drift, add a tiny build step for includes, and only then.
 - **One phone format** in links: `tel:+18565380407`, `sms:+18565380407`. Display format: (856) 538-0407.
@@ -275,7 +289,8 @@ Measured on the home page and one service page, mobile, simulated 4G (Lighthouse
 
 ### 5.3 Reliability
 
-- Forms show success and failure states in words, and the failure state always offers call or text.
+- Forms show success and failure states in words. Success uses the same name as the button (button "Send booking request" → message "Booking request sent. Simon will text you within 15 minutes."). Failure says what happened and how to fix it, never apologizes vaguely, and always offers call or text.
+- Field errors appear next to the field, in words ("Enter a 10-digit phone number"), not only as a red border.
 - No broken links or 404s. Check all internal links on every PR that adds or renames a page.
 - A custom `404.html` in the site's style that links to Book and Pricing.
 - HTTPS enforced in GitHub Pages settings.
@@ -289,6 +304,10 @@ Measured on the home page and one service page, mobile, simulated 4G (Lighthouse
 - Carousels have pause controls and labeled buttons.
 - Alt text describes the car and service. Decorative images use `alt=""`.
 - Page language set, one H1, logical heading order.
+- Page still works at 200% zoom and at 320 px wide with no sideways scrolling.
+- Anything that moves on its own for more than 5 seconds (hero slideshow) can be paused.
+- Custom controls (menu button, FAQ, lightbox, slider dots) expose name, role and state (`aria-expanded`, `aria-pressed`, labels).
+- Tested with keyboard only and with a screen reader (VoiceOver on iPhone) before a big layout change ships.
 
 ---
 
@@ -373,6 +392,17 @@ Baselines get set from the first full month of clean tracking, then these target
 
 ---
 
+## 8.5 How the work gets done
+
+These come from the superpowers and design skills Simon uses, and apply to every person or AI working on the site.
+
+- **Plan before touching many pages.** Any change that hits more than 3 files starts with a short written plan: what changes, which files, how it will be checked. Simon sees the plan in the PR description.
+- **Find the cause before fixing.** When something is broken, reproduce it and find the root cause first. No guess-and-patch.
+- **Evidence before claims.** Nobody says "done", "fixed" or "fast" without proof from that same session: Lighthouse numbers, screenshots at 375, 768 and 1280 px, the link-check output, the schema validator result. "Should work" is not evidence.
+- **Critique in a fixed order.** Every design review covers: first impression in 2 seconds (what does the eye hit first, is that right), usability, visual hierarchy, consistency, accessibility. It also names what already works, so good things don't get "fixed" away.
+- **Review before merge.** Every PR gets read by someone (Simon, or a separate review pass) before it merges. Review comments get checked against the code before they're acted on.
+- **Copy gets the same care as code.** Every button, error, empty state and confirmation is written on purpose: clear, short, consistent words for the same thing everywhere, and human.
+
 ## 9. Pre-merge checklist
 
 Copy this into every PR description and tick it.
@@ -390,6 +420,7 @@ Copy this into every PR description and tick it.
 - [ ] Unique title/meta/H1; schema validates (Rich Results Test)
 - [ ] Internal links checked; no 404s
 - [ ] Header/footer changes copied to all pages
+- [ ] Evidence attached: Lighthouse numbers and screenshots at 375 / 768 / 1280 px
 - [ ] Sins fixed by this PR are marked fixed in the log
 
 ---
