@@ -195,13 +195,47 @@ const hamburger = document.getElementById('hamburger');
     targets.forEach(t => io.observe(t));
   })();
 
-  // Prefill the service when a package page links here (?service=signature#book)
+  // Booking form ties into the packages: a package link (?service=signature#book) picks that
+  // package and shows its price under the menu; ?gift=1 opens the gift certificate field.
+  // On the home page the links are handled in place, so nothing reloads.
   (function () {
-    const key = new URLSearchParams(location.search).get('service');
     const sel = document.getElementById('bf-service');
-    if (!key || !sel) return;
-    const opt = sel.querySelector('option[data-key="' + key + '"]');
-    if (opt) sel.value = opt.value;
+    if (!sel) return;
+    const price = document.getElementById('bf-price');
+    const gift = document.getElementById('bf-gift-box');
+    const aliases = { correction: 'paint-correction' }; // the pricing page calls it "correction"
+
+    function showPrice() {
+      const note = sel.selectedOptions[0] && sel.selectedOptions[0].dataset.note;
+      price.textContent = note || '';
+      price.hidden = !note;
+    }
+    function apply(params) {
+      const key = params.get('service');
+      const opt = key && sel.querySelector('option[data-key="' + (aliases[key] || key) + '"]');
+      if (opt) sel.value = opt.value;
+      if (params.has('gift') && gift) gift.open = true;
+      showPrice();
+    }
+    sel.addEventListener('change', showPrice);
+    apply(new URLSearchParams(location.search));
+
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href*="#book"]');
+      if (!a) return;
+      const url = new URL(a.href, location.href);
+      const page = path => path.replace(/index\.html$/, '');
+      if (!url.search || url.origin !== location.origin || page(url.pathname) !== page(location.pathname)) return;
+      e.preventDefault();
+      apply(url.searchParams);
+      history.replaceState(null, '', url.search + '#book');
+      if (a.dataset.service) trackEvent('select_package', { service: a.dataset.service });
+      const box = document.getElementById('book');
+      box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      // keyboard and screen reader users land on the form; the gift field gets focus so the code can be typed
+      const next = url.searchParams.has('gift') ? document.getElementById('bf-gift') : box;
+      setTimeout(() => next.focus({ preventScroll: true }), 400);
+    });
   })();
 
   // BOOKING FORM SUBMISSION
@@ -229,6 +263,7 @@ const hamburger = document.getElementById('hamburger');
         const pkg = quoteForm.querySelector('[name*="package" i], [name*="service" i]');
         trackEvent('generate_lead', { form_name: 'quote_request', service: pkg ? pkg.value : '' });
         quoteForm.reset();
+        quoteForm.querySelector('#bf-service').dispatchEvent(new Event('change'));
       } else {
         throw new Error('Submission failed');
       }
