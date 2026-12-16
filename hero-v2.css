@@ -58,10 +58,7 @@
   font-size: clamp(3.4rem, 7.2vw, 6.8rem); line-height: .92; margin-bottom: 1.6rem;
   text-shadow: 0 4px 40px rgba(0,0,0,.6);
 }
-.hero2-title .line-gold {
-  background: linear-gradient(100deg, #ffd38f 0%, #ffbd59 45%, #e9a23b 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
+.hero2-title .line-gold { color: inherit; }
 .hero2-sub { font-size: 1.12rem; line-height: 1.65; color: rgba(245,245,245,.78); max-width: 500px; margin-bottom: 2.2rem; }
 
 .hero2-cta {
@@ -69,7 +66,7 @@
   box-shadow: 0 10px 34px rgba(255,189,89,.28);
 }
 .hero2-cta span { transition: transform .2s; }
-.hero2-cta:hover span { transform: translateX(4px); }
+.hero2-cta:hover span { }
 .hero2-call { padding: 1.05rem 2rem; font-size: 1rem; background: rgba(10,10,10,.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .hero2-from { margin-top: 1.4rem; font-size: .88rem; color: var(--muted); letter-spacing: .02em; }
 .hero2-from strong { color: var(--gold); font-weight: 600; }
@@ -83,14 +80,13 @@
   animation: hero2-rise .9s .55s cubic-bezier(.2,.7,.2,1) both;
 }
 .hero2-quote blockquote { font-size: .98rem; line-height: 1.5; font-style: italic; color: var(--white); margin-bottom: .6rem; }
-.hero2-quote figcaption { font-family: var(--font-display); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.hero2-quote figcaption { font-family: var(--font-display); font-size: .74rem; color: var(--gold); }
 
 .hero2-caption {
   position: absolute; right: 2rem; top: 8.5rem; display: flex; align-items: center; gap: .6rem;
-  font-family: var(--font-display); font-size: .7rem; font-weight: 600; letter-spacing: .25em; text-transform: uppercase;
+  font-family: var(--font-display); font-size: .7rem; font-weight: 600;
   color: rgba(245,245,245,.6);
 }
-.hero2-caption span { width: 1.6rem; height: 1px; background: var(--gold); }
 
 /* Trust strip under the hero */
 .trust-strip {
@@ -101,7 +97,7 @@
 .trust-item { padding: 1.6rem 1rem; text-align: center; border-right: 1px solid var(--border); }
 .trust-item:last-child { border-right: 0; }
 .trust-num { display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.9rem; line-height: 1; color: var(--gold); margin-bottom: .35rem; }
-.trust-label { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.trust-label { font-size: .72rem; color: var(--muted); }
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1024px) {
@@ -140,7 +136,7 @@
 
 /* Slide caption + progress dots */
 .hero2-caption em, .hero2-caption b { font-style: normal; font-weight: 600; }
-.hero2-caption b { color: var(--gold); }
+.hero2-caption b { color: var(--muted); font-weight: 400; }
 .hero2-dots {
   position: absolute; right: 2rem; top: 10.2rem; display: flex; gap: .5rem; z-index: 2;
 }
@@ -159,4 +155,4 @@
 @media (prefers-reduced-motion: reduce) { .hero2-dot.is-active i { animation: none; width: 100%; } .hero2-slide { transition: opacity .3s; } }
 
 /* eyebrow now lives inside the H1 for SEO; keep its small styling */
-.hero2-title .hero-eyebrow { line-height: 1.4; text-shadow: none; }
+.hero2-title .hero-eyebrow { line-height: 1.4; text-shadow: none; text-transform: none; }
