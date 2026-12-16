@@ -24,10 +24,10 @@ html.holiday .hol-snow { display: block !important; }
 /* Gift chip above the hero headline */
 .hero-gift-chip { align-items: center; gap: .5rem; margin-bottom: 1rem; padding: .45rem .95rem; border-radius: 999px;
   background: #d6334a; color: #fff; text-decoration: none; font-family: var(--font-display); font-weight: 700;
-  font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 6px 20px rgba(214,51,74,.35); transition: transform .2s; }
-.hero-gift-chip:hover { transform: translateY(-2px); }
+  font-size: .8rem; box-shadow: 0 6px 20px rgba(214,51,74,.35); transition: transform .2s; }
+.hero-gift-chip:hover { }
 html.holiday .hero-gift-chip { display: inline-flex !important; }
-html.holiday .hero2-title .line-gold { text-shadow: 0 0 28px rgba(255,189,89,.25); }
+
 
 /* Candy-cane stripe on the trust strip */
 html.holiday .trust-strip { position: relative; }
@@ -42,20 +42,20 @@ html.holiday section.hol-band { display: block !important; }
 .hol-band .hol-snow { display: block; }
 .hol-band-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 3rem; align-items: center; }
 .hol-band h2 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: .98; margin-bottom: 1rem; }
-.hol-band h2 span { color: var(--gold); }
+
 .hol-band p.hol-lead { color: rgba(245,245,245,.85); max-width: 560px; font-size: 1.05rem; }
 .hol-prices { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.6rem 0 2rem; padding: 0; list-style: none; }
 .hol-prices li { border: 1px solid rgba(255,189,89,.4); border-radius: 999px; padding: .45rem 1rem; font-family: var(--font-display);
-  font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: .9rem; }
+  font-weight: 600; font-size: .9rem; }
 .hol-prices b { color: var(--gold); font-weight: 800; }
 .hol-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
 .hol-card { background: rgba(10,10,10,.55); border: 1px solid rgba(255,189,89,.35); border-radius: 14px; padding: 1.5rem;
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-.hol-card-label { font-family: var(--font-display); font-weight: 700; font-size: .8rem; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); margin-bottom: .9rem; }
+.hol-card-label { font-family: var(--font-display); font-weight: 700; font-size: .8rem; color: var(--gold); margin-bottom: .9rem; }
 .hol-cd { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
 .hol-cd div { background: #111; border: 1px solid var(--border); border-radius: 10px; text-align: center; padding: .75rem .2rem .55rem; }
 .hol-cd b { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; font-variant-numeric: tabular-nums; }
-.hol-cd small { display: block; margin-top: .35rem; font-family: var(--font-display); font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.hol-cd small { display: block; margin-top: .35rem; font-family: var(--font-display); font-size: .7rem; color: var(--muted); }
 .hol-card p { margin-top: 1rem; font-size: .92rem; color: rgba(245,245,245,.82); }
 .hol-card p strong { color: var(--gold); font-weight: 500; }
 .hol-holly { position: absolute; width: 120px; height: 90px; z-index: 0; pointer-events: none; }

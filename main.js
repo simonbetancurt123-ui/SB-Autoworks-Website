@@ -26,23 +26,6 @@ const hamburger = document.getElementById('hamburger');
   hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
   navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 
-  // Float toggle
-  const floatToggle = document.getElementById('floatToggle');
-  const floatOptions = document.getElementById('floatOptions');
-  floatToggle.addEventListener('click', () => {
-    floatToggle.classList.toggle('open');
-    floatOptions.classList.toggle('open');
-  });
-  floatOptions.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    floatToggle.classList.remove('open');
-    floatOptions.classList.remove('open');
-  }));
-  document.addEventListener('click', (e) => {
-    if (!document.getElementById('floatGroup').contains(e.target)) {
-      floatToggle.classList.remove('open');
-      floatOptions.classList.remove('open');
-    }
-  });
 
   // Lead capture — submits to Formspree, no more mailto (which silently failed on many phones)
   const leadForm = document.getElementById('leadForm');
@@ -201,7 +184,7 @@ const hamburger = document.getElementById('hamburger');
       formStatus.className = 'form-status error';
     } finally {
       formSubmitBtn.disabled = false;
-      formSubmitBtn.textContent = 'Send Quote Request →';
+      formSubmitBtn.textContent = 'Send Quote Request';
     }
   });
 
