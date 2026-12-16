@@ -13,7 +13,9 @@
   // Load the rest of the photos only after the first one is up
   const load = s => { if (s.dataset.src) { if (s.dataset.srcset) { s.srcset = s.dataset.srcset; delete s.dataset.srcset; } s.src = s.dataset.src; delete s.dataset.src; } };
   const loadAll = () => slides.forEach(load);
-  if (document.readyState === 'complete') loadAll(); else window.addEventListener('load', loadAll);
+  // Wait a moment after load so the other photos never compete with the first one
+  const later = () => setTimeout(loadAll, 2500);
+  if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
 
   function go(n) {
     const prev = slides[i];
@@ -27,10 +29,19 @@
     capSub.textContent = next.dataset.sub;
     restart();
   }
+  let paused = reduced;
   function restart() {
     clearTimeout(timer);
-    if (!reduced) timer = setTimeout(() => go(i + 1), DURATION);
+    if (!paused) timer = setTimeout(() => go(i + 1), DURATION);
   }
+
+  // Pause / play control (slideshow moves on its own, so people must be able to stop it)
+  const dotsWrap = document.getElementById('heroDots');
+  const toggle = document.createElement('button');
+  toggle.type = 'button'; toggle.className = 'hero2-pause';
+  const label = () => { toggle.textContent = paused ? 'Play' : 'Pause'; toggle.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow'); wrap.closest('.hero2').classList.toggle('is-paused', paused); };
+  toggle.addEventListener('click', () => { paused = !paused; label(); restart(); });
+  if (dotsWrap) { dotsWrap.appendChild(toggle); label(); }
 
   dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
 

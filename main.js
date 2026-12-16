@@ -23,8 +23,15 @@ document.addEventListener('click', function (e) {
 
 const hamburger = document.getElementById('hamburger');
   const navLinks = document.getElementById('navLinks');
-  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+  const setMenu = open => { navLinks.classList.toggle('open', open); hamburger.setAttribute('aria-expanded', String(open)); };
+  hamburger.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && navLinks.classList.contains('open')) { setMenu(false); hamburger.focus(); } });
+
+  // Banner close buttons
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => {
+    const el = document.getElementById(b.dataset.close); if (el) el.style.display = 'none';
+  }));
 
 
   // Lead capture — submits to Formspree, no more mailto (which silently failed on many phones)
@@ -78,23 +85,24 @@ const hamburger = document.getElementById('hamburger');
 
   let currentIndex = 0;
 
+  let lastFocus = null;
   function openLightbox(index) {
-    if (galleryData[index].src === null) return;
+    lastFocus = document.activeElement;
     currentIndex = index;
     updateLightbox();
     document.getElementById('lightbox').classList.add('active');
     document.body.style.overflow = 'hidden';
+    document.querySelector('.lightbox-close').focus();
   }
 
   function closeLightbox() {
     document.getElementById('lightbox').classList.remove('active');
     document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
   }
 
   function shiftLightbox(dir) {
-    let next = currentIndex + dir;
-    // Skip placeholder slots
-    while (next >= 0 && next < galleryData.length && galleryData[next].src === null) next += dir;
+    const next = currentIndex + dir;
     if (next < 0 || next >= galleryData.length) return;
     currentIndex = next;
     updateLightbox();
@@ -108,6 +116,29 @@ const hamburger = document.getElementById('hamburger');
     document.getElementById('lightboxSub').textContent = item.sub;
  }
     
+  const lb = document.getElementById('lightbox');
+  if (lb) {
+    document.querySelectorAll('.gallery-item[data-index]').forEach(t => {
+      const open = () => openLightbox(+t.dataset.index);
+      t.addEventListener('click', open);
+      t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+    lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+    lb.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+    lb.querySelector('.lightbox-prev').addEventListener('click', () => shiftLightbox(-1));
+    lb.querySelector('.lightbox-next').addEventListener('click', () => shiftLightbox(1));
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('active')) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') shiftLightbox(-1);
+      else if (e.key === 'ArrowRight') shiftLightbox(1);
+      else if (e.key === 'Tab') { // keep focus inside the viewer
+        const f = [...lb.querySelectorAll('button')]; const i = f.indexOf(document.activeElement);
+        e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+      }
+    });
+  }
+
   // CALCULATOR
   const MIN_VISIT_PRICE = 85; // hard floor — no plan visit is ever quoted below this
   let selectedWeeks = 4;
