@@ -18,7 +18,7 @@ Budgets: Performance 90, Accessibility 95, LCP under 2.5 s, under 500 KB before 
 ## What already works (keep it)
 
 - Real photos of real customer cars, named by model. The hero BMW photo is strong.
-- Real Google reviews with first names, and a real count (14) that matches across copy, schema and `llms.txt`.
+- Real Google reviews with first names, and a real count (17) that matches across copy, schema and `llms.txt`.
 - Prices are public ("from $115"), and match across pages, form, schema and `llms.txt`.
 - Town pages have real local content (roads, salt, a local job and review). About half their text is unique, so they aren't doorway pages.
 - Call and Text buttons stay at the bottom of the screen on phones.
